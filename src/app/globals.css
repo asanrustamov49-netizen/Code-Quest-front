@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
+/*
+ * Дизайн-система CodeQuest — «Чертёж»: светлая бумага в клетку, кобальтовые чернила,
+ * голубой для прогресса, фиолетовый — маркер текущего и наград.
+ * Компоненты берут цвета только из токенов ниже (bg-surface, text-ink, border-line…),
+ * поэтому тёмная тема переключается одним атрибутом data-theme на <html>.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --c-paper: #f4f7fc;
+  --c-grid: #e2e9f5;
+  --c-surface: #ffffff;
+  --c-sunken: #ebf1fa;
+  --c-line: #d3deef;
+  --c-line-strong: #b4c5e3;
+  --c-ink: #14224a;
+  --c-ink-2: #46557d;
+  --c-ink-3: #6b7ca5;
+  --c-primary: #2447d6;
+  --c-primary-hover: #1d3bbb;
+  --c-primary-edge: #162d91;
+  --c-primary-soft: #e3eaff;
+  --c-on-primary: #ffffff;
+  --c-sky: #0b93c4;
+  --c-sky-soft: #ddf3fb;
+  --c-violet: #6d4ae8;
+  --c-violet-edge: #4f2fbf;
+  --c-violet-soft: #ece6ff;
+  --c-success: #17834a;
+  --c-success-soft: #dcf3e6;
+  --c-danger: #c8312f;
+  --c-danger-soft: #fbe3e2;
+  --c-warning: #a8670a;
+  --c-warning-soft: #fcefd6;
+  --c-focus: #2447d6;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-paper: #0d1530;
+  --c-grid: #16224a;
+  --c-surface: #131d3f;
+  --c-sunken: #0f1836;
+  --c-line: #26356a;
+  --c-line-strong: #34478a;
+  --c-ink: #e7ecff;
+  --c-ink-2: #aab7de;
+  --c-ink-3: #8090bd;
+  --c-primary: #5e7cff;
+  --c-primary-hover: #7690ff;
+  --c-primary-edge: #3a55d1;
+  --c-primary-soft: #1c2b66;
+  --c-on-primary: #ffffff;
+  --c-sky: #3cc3ee;
+  --c-sky-soft: #10324a;
+  --c-violet: #9d84ff;
+  --c-violet-edge: #6c4ee0;
+  --c-violet-soft: #2a2160;
+  --c-success: #45c07d;
+  --c-success-soft: #12372a;
+  --c-danger: #ff7a76;
+  --c-danger-soft: #3d1a22;
+  --c-warning: #f0b44c;
+  --c-warning-soft: #3a2a12;
+  --c-focus: #8aa2ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--c-paper);
+  --color-grid: var(--c-grid);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-edge: var(--c-primary-edge);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-on-primary: var(--c-on-primary);
+  --color-sky: var(--c-sky);
+  --color-sky-soft: var(--c-sky-soft);
+  --color-violet: var(--c-violet);
+  --color-violet-edge: var(--c-violet-edge);
+  --color-violet-soft: var(--c-violet-soft);
+  --color-success: var(--c-success);
+  --color-success-soft: var(--c-success-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-warning: var(--c-warning);
+  --color-warning-soft: var(--c-warning-soft);
+  --color-focus: var(--c-focus);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+
+  /* Игровые микроанимации: только в ответ на действие ученика. */
+  --animate-xp-rise: xp-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-draw: draw 0.5s ease-out forwards;
+  --animate-toast-in: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  @keyframes xp-rise {
+    0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+    20% { opacity: 1; transform: translateY(0) scale(1.08); }
+    70% { opacity: 1; transform: translateY(-14px) scale(1); }
+    100% { opacity: 0; transform: translateY(-26px) scale(1); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background: var(--c-paper);
+    color: var(--c-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--c-violet-soft);
+  }
+}
+
+@utility bg-paper-grid {
+  background-color: var(--c-paper);
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
