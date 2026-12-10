@@ -29,7 +29,7 @@ const ru = {
   },
   aside: {
     note: { login: "С возвращением", register: "Первый урок — через минуту" },
-    title: "Курс «JavaScript с нуля»: 4 модуля, 12 уроков, 3 мини-проекта",
+    title: "Курс «JavaScript с нуля»: 4 модуля, 12 уроков, 6 мини-проектов",
     module: (n: number) => `модуль ${n}`,
     modules: ["Переменные и типы", "Условия", "Циклы", "Функции и массивы"],
     points: ["Короткие уроки и задания с автопроверкой", "Код запускается и проверяется тестами", "AI-наставник подсказывает, но не решает за вас"],
@@ -65,7 +65,7 @@ const ky = {
   },
   aside: {
     note: { login: "Кайра кош келиңиз", register: "Биринчи сабак — бир мүнөттөн кийин" },
-    title: "«JavaScript нөлдөн» курсу: 4 модуль, 12 сабак, 3 мини-долбоор",
+    title: "«JavaScript нөлдөн» курсу: 4 модуль, 12 сабак, 6 мини-долбоор",
     module: (n: number) => `${n}-модуль`,
     modules: ["Өзгөрмөлөр жана типтер", "Шарттар", "Циклдер", "Функциялар жана массивдер"],
     points: ["Кыска сабактар жана автоматтык текшерүүсү бар тапшырмалар", "Код иштетилет жана тесттер менен текшерилет", "AI-устат жардам берет, бирок сиздин ордуңузга чечпейт"],
@@ -101,7 +101,7 @@ const en = {
   },
   aside: {
     note: { login: "Welcome back", register: "Your first lesson is a minute away" },
-    title: "“JavaScript from scratch”: 4 modules, 12 lessons, 3 mini projects",
+    title: "“JavaScript from scratch”: 4 modules, 12 lessons, 6 mini projects",
     module: (n: number) => `module ${n}`,
     modules: ["Variables and types", "Conditions", "Loops", "Functions and arrays"],
     points: ["Short lessons and auto-checked tasks", "Your code runs and is checked by tests", "The AI mentor gives hints but never solves it for you"],
