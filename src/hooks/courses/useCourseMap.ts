@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, unknownError } from "@/lib/api/client";
 import { getCourse, getProgress } from "@/lib/api/courses";
 import { getProjects } from "@/lib/api/projects";
 import type { CourseDetail, Progress } from "@/types/course";
@@ -28,7 +28,7 @@ export function useCourseMap(courseId: number, enabled: boolean) {
         if (controller.signal.aborted) return;
         setState({
           status: "error",
-          error: error instanceof ApiError ? error : new ApiError(0, "UNKNOWN_ERROR", "Не удалось загрузить карту курса."),
+          error: error instanceof ApiError ? error : unknownError(),
         });
       });
     return () => controller.abort();

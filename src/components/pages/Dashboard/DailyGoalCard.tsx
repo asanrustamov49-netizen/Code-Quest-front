@@ -9,8 +9,10 @@ import { useUpdateMe } from "@/hooks/auth/useUpdateMe";
 import type { Me } from "@/types/auth";
 import { cn } from "@/utils/cn";
 import { StatCardHeader } from "./StatCards";
+import { useI18n } from "@/hooks/i18n/useI18n";
 
-const GOALS = [10, 20, 30, 50, 100];
+/** Варианты дневной цели (XP); их же предлагает профиль. */
+export const DAILY_GOALS = [10, 20, 30, 50, 100];
 
 type Props = {
   todayXp: number;
@@ -22,6 +24,8 @@ type Props = {
 };
 
 export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdated, ref }: Props) {
+  const { t } = useI18n();
+  const g = t.dashboard.goal;
   const labelId = useId();
   const { updateMe, status, error, reset } = useUpdateMe();
   const done = todayXp >= goal;
@@ -47,18 +51,18 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
     <Card variant="raised" className="flex flex-1 flex-col">
       <StatCardHeader
         icon={<Target />}
-        tone="bg-sky-soft text-sky"
-        label="Дневная цель"
+        tone="sky"
+        label={g.label}
         aside={
           !editing && (
             <button
               type="button"
               onClick={() => onEditingChange(true)}
-              aria-label="Изменить дневную цель"
+              aria-label={g.edit}
               className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-sm text-ink-3 hover:bg-sunken hover:text-ink"
             >
               <Pencil className="size-3.5" aria-hidden />
-              <span className="hidden xl:inline">Изменить</span>
+              <span className="hidden xl:inline">{t.actions.change}</span>
             </button>
           )
         }
@@ -67,10 +71,10 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
       {editing ? (
         <div className="mt-3 flex flex-1 flex-col">
           <p id={labelId} className="text-sm text-ink-2">
-            Сколько XP набирать за день?
+            {g.question}
           </p>
           <div role="group" aria-labelledby={labelId} className="mt-2.5 grid grid-cols-5 gap-1.5">
-            {GOALS.map((value) => (
+            {DAILY_GOALS.map((value) => (
               <button
                 key={value}
                 type="button"
@@ -92,7 +96,7 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
             </p>
           )}
           <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-            <span className="text-xs text-ink-3">{status === "loading" ? "Сохраняем…" : "XP в день"}</span>
+            <span className="text-xs text-ink-3">{status === "loading" ? t.actions.saving : g.perDay}</span>
             <Button
               variant="ghost"
               size="sm"
@@ -101,7 +105,7 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
                 onEditingChange(false);
               }}
             >
-              Отмена
+              {t.actions.cancel}
             </Button>
           </div>
         </div>
@@ -125,7 +129,7 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
             <p
               className="text-2xl font-semibold tabular-nums text-ink"
               role="status"
-              aria-label={`Сегодня ${todayXp} из ${goal} XP`}
+              aria-label={g.today(todayXp, goal)}
             >
               {todayXp}
               <span className="text-base font-normal text-ink-3"> / {goal} XP</span>
@@ -133,10 +137,10 @@ export function DailyGoalCard({ todayXp, goal, editing, onEditingChange, onUpdat
             {done ? (
               <p className="mt-1 flex items-center gap-1 text-sm font-medium text-success">
                 <CheckMark className="size-4" />
-                Цель выполнена
+                {g.done}
               </p>
             ) : (
-              <p className="mt-1 text-sm text-ink-2">Осталось {goal - todayXp} XP</p>
+              <p className="mt-1 text-sm text-ink-2">{g.left(goal - todayXp)}</p>
             )}
           </div>
         </div>

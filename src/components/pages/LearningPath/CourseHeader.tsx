@@ -1,44 +1,49 @@
+"use client";
+
+import { AskCat } from "@/components/ui/AskCat";
 import { ArrowRight, PartyPopper } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import Link from "@/components/ui/Link";
+import { buttonClassName } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import type { CourseDetail, CourseLevel, Progress } from "@/types/course";
-import { plural } from "@/utils/format";
+import type { CourseDetail, Progress } from "@/types/course";
+import { useI18n } from "@/hooks/i18n/useI18n";
 
-const LEVEL: Record<CourseLevel, string> = { beginner: "начальный", intermediate: "средний", advanced: "продвинутый" };
 
 export function CourseHeader({ course }: { course: CourseDetail }) {
+  const { t } = useI18n();
+  const c = t.course;
   const lessonsXp = course.modules.reduce((sum, m) => sum + m.lessons.reduce((s, l) => s + l.xpReward, 0), 0);
 
   return (
-    <Card variant="raised" padding="lg">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <Card variant="raised" padding="none" className="grid overflow-hidden">
+      <div className="flex flex-col gap-6 p-5 sm:p-7">
         <div className="min-w-0 max-w-2xl">
-          <p className="font-mono text-sm text-ink-3">{`// курс · ${course.language} · ${LEVEL[course.level] ?? course.level}`}</p>
+          <p className="text-sm text-ink-3">{c.note(course.language === "javascript" ? "JavaScript" : course.language, c.level[course.level] ?? course.level)}</p>
           <h2 className="mt-1.5 text-2xl font-semibold text-ink sm:text-3xl">{course.title}</h2>
           {course.description && <p className="mt-2 text-ink-2">{course.description}</p>}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Badge>
-              {course.modules.length} {plural(course.modules.length, ["модуль", "модуля", "модулей"])}
-            </Badge>
-            <Badge>
-              {course.lessonsCount} {plural(course.lessonsCount, ["урок", "урока", "уроков"])}
-            </Badge>
-            <Badge tone="violet">{lessonsXp} XP за уроки</Badge>
+          <AskCat prompt={t.askCat.course} className="mt-4" />
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+            <span className="text-sm text-ink-2">
+              {c.modules(course.modules.length)}
+            </span>
+            <span className="text-sm text-ink-2">
+              {c.lessons(course.lessonsCount)}
+            </span>
+            <span className="text-sm text-ink-2">{c.lessonsXp(lessonsXp)}</span>
           </div>
         </div>
-        <div className="w-full shrink-0 md:w-64">
+        <div className="w-full max-w-sm">
           <p className="text-4xl font-semibold tabular-nums text-ink">{course.progressPercent}%</p>
           <ProgressBar
             className="mt-2"
             value={course.completedLessons}
             max={course.lessonsCount}
-            label={`Прогресс курса «${course.title}»`}
-            valueText={`${course.completedLessons} из ${course.lessonsCount}`}
+            label={c.progressLabel(course.title)}
+            valueText={t.dashboard.progress.of(course.completedLessons, course.lessonsCount)}
           />
           <p className="mt-1.5 text-sm text-ink-3">
-            Пройдено уроков: {course.completedLessons} из {course.lessonsCount}
+            {t.dashboard.progress.done(course.completedLessons, course.lessonsCount)}
           </p>
         </div>
       </div>
@@ -47,6 +52,8 @@ export function CourseHeader({ course }: { course: CourseDetail }) {
 }
 
 export function NextLessonCard({ course, progress }: { course: CourseDetail; progress: Progress }) {
+  const { t } = useI18n();
+  const c = t.course;
   if (progress.nextLessonId === null) {
     return (
       <Card variant="accent" padding="lg" className="flex items-start gap-4">
@@ -54,8 +61,8 @@ export function NextLessonCard({ course, progress }: { course: CourseDetail; pro
           <PartyPopper className="size-5 animate-pop" aria-hidden />
         </span>
         <div>
-          <p className="text-lg font-semibold text-ink">Курс пройден</p>
-          <p className="mt-1 text-ink-2">Все уроки завершены. Ниже — мини-проекты, которые открылись по ходу курса.</p>
+          <p className="text-lg font-semibold text-ink">{c.done}</p>
+          <p className="mt-1 text-ink-2">{c.doneText}</p>
         </div>
       </Card>
     );
@@ -70,23 +77,21 @@ export function NextLessonCard({ course, progress }: { course: CourseDetail; pro
   return (
     <Card variant="accent" padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="font-mono text-sm text-primary">{`// ${fresh ? "начните отсюда" : started ? "продолжить урок" : "следующий урок"}`}</p>
+        <p className="text-sm font-medium text-primary">{c.eyebrow[fresh ? "fresh" : started ? "started" : "next"]}</p>
         <p className="mt-1 truncate text-lg font-semibold text-ink">
           {courseModule && (
             <span className="font-mono text-ink-3">
               {moduleIndex + 1}.{lesson?.position}{" "}
             </span>
           )}
-          {lesson?.title ?? "Урок"}
+          {lesson?.title ?? t.dashboard.continue.lesson}
         </p>
-        {courseModule && <p className="text-sm text-ink-3">Модуль «{courseModule.title}»</p>}
+        {courseModule && <p className="text-sm text-ink-3">{c.inModule(courseModule.title)}</p>}
       </div>
-      <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
-        <Button disabled icon={<ArrowRight className="size-4" />}>
-          {fresh ? "Начать урок" : "Открыть урок"}
-        </Button>
-        <span className="text-xs text-ink-3">Страница урока — скоро</span>
-      </div>
+      <Link href={`/lessons/${progress.nextLessonId}`} className={buttonClassName({ className: "shrink-0 self-start sm:self-auto" })}>
+        {fresh ? c.startLesson : c.openLesson}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
     </Card>
   );
 }

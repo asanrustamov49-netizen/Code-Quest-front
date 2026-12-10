@@ -8,6 +8,7 @@ import { useRegister } from "@/hooks/auth/useRegister";
 import { FormAlert } from "./FormAlert";
 import { PasswordInput } from "./PasswordInput";
 import { apiFieldErrors, hasErrors, validateRegister, type FieldErrors } from "./validation";
+import { useI18n } from "@/hooks/i18n/useI18n";
 
 type Props = {
   initialEmail: string;
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export function RegisterForm({ initialEmail, onSwitchToLogin }: Props) {
+  const { t } = useI18n();
   const { register, status, error } = useRegister();
   const [name, setName] = useState("");
   const [email, setEmail] = useState(initialEmail);
@@ -24,7 +26,7 @@ export function RegisterForm({ initialEmail, onSwitchToLogin }: Props) {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const errors = validateRegister({ name, email, password });
+    const errors = validateRegister({ name, email, password }, t.auth.validation);
     setFieldErrors(errors);
     if (hasErrors(errors)) return;
     await register({ name: name.trim(), email: email.trim(), password });
@@ -41,10 +43,10 @@ export function RegisterForm({ initialEmail, onSwitchToLogin }: Props) {
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       {alert && <FormAlert message={alert} />}
       <Input
-        label="Имя"
+        label={t.auth.name}
         name="name"
         autoComplete="name"
-        placeholder="Как к вам обращаться"
+        placeholder={t.auth.namePlaceholder}
         maxLength={100}
         value={name}
         onChange={(e) => {
@@ -74,15 +76,15 @@ export function RegisterForm({ initialEmail, onSwitchToLogin }: Props) {
             onClick={() => onSwitchToLogin(email.trim())}
             className="self-start text-sm font-medium text-primary underline-offset-2 hover:underline"
           >
-            Войти с этим email
+            {t.auth.loginWithEmail}
           </button>
         )}
       </div>
       <PasswordInput
-        label="Пароль"
+        label={t.auth.password}
         name="new-password"
         autoComplete="new-password"
-        hint="От 8 символов"
+        hint={t.auth.passwordHint}
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);
@@ -91,7 +93,7 @@ export function RegisterForm({ initialEmail, onSwitchToLogin }: Props) {
         error={shownErrors.password}
       />
       <Button type="submit" size="lg" fullWidth state={status} icon={<UserPlus className="size-4" />} className="mt-1">
-        {status === "loading" ? "Создаём аккаунт…" : status === "success" ? "Аккаунт создан" : "Создать аккаунт"}
+        {t.auth.register[status === "loading" || status === "success" ? status : "idle"]}
       </Button>
     </form>
   );

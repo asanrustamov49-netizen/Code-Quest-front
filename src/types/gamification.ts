@@ -18,3 +18,17 @@ export type Achievement = {
   earned: boolean;
   earnedAt: string | null;
 };
+
+/** `GET /stats/activity`: XP по дням за 365 дней. Даты `YYYY-MM-DD` в поясе пользователя. */
+export type Activity = {
+  today: string;
+  from: string;
+  /** Последний день периода: `today` или 31 декабря `year`. */
+  to: string;
+  /** Календарный год; `null` — последние 365 дней. */
+  year: number | null;
+  /** Годы с XP и текущий, по убыванию — для переключателя. */
+  years: number[];
+  /** Только дни с XP, по возрастанию даты. */
+  days: { date: string; xp: number }[];
+};

@@ -22,7 +22,7 @@ CodeQuest — игровая платформа для изучения прог
 Это **отдельный репозиторий frontend**. Backend (Express API на Render) — в своём репозитории; контракт API — его `docs/API.md`. Фронт **никогда** не ходит в БД/Supabase напрямую — только в REST API по `NEXT_PUBLIC_API_URL`.
 
 ## Язык
-Общение и документация — на русском. Идентификаторы в коде — на английском. Тексты интерфейса — на русском.
+Общение и документация — на русском. Идентификаторы в коде — на английском. Тексты интерфейса — только через словари `src/i18n/dictionaries/` на трёх языках (ky, ru, en) и хук `useI18n()`; ссылки — через `@/components/ui/Link` (добавляет `/<lang>`). Код и данные пользователя не переводятся.
 
 ## Стек
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 4. Деплой — Vercel.
@@ -38,6 +38,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 4. Деплой �
 | `lib/api/` | **HTTP-слой без React.** `lib/api/client.ts` — базовый fetch-клиент: `NEXT_PUBLIC_API_URL`, заголовок `Authorization: Bearer`, разбор `{ data }` / `{ error: { code, message, details? } }`, выброс типизированной ошибки API. `lib/api/<domain>.ts` — обычные async-функции запросов по доменам (`lib/api/courses.ts` → `getCourses()`, `lib/api/exercises.ts` → `submitExercise(id, answer)`) | хуки, `useState`/`useEffect`, вёрстка, UI-состояния |
 | `hooks/` | **React-хуки, управляющие асинхронными операциями**: вызывают функции из `lib/api/`, держат состояния загрузки / успеха / ошибки / данных, делают мутации и обновления после них. Файлы — `hooks/<domain>/use<Action>.ts` (`hooks/courses/useCourses.ts`, `hooks/exercises/useSubmitExercise.ts`, `hooks/auth/useLogin.ts`) | прямой `fetch`, URL API, вёрстка |
 | `types/` | TS-типы ответов API (зеркало контракта backend) | — |
+| `i18n/` | `config.ts` (языки ky/ru/en, cookie, хелперы путей) и `dictionaries/<ns>.ts` — тексты интерфейса `{ ru, ky, en }`, `ky`/`en` через `satisfies typeof ru` | компоненты, запросы |
 | `utils/` | **только** мелкие синхронные чистые хелперы (`formatXp`, `cn`) | вёрстка, запросы, логика. Не сваливать сюда код! |
 
 Пример маршрута:

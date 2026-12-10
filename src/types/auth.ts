@@ -7,8 +7,14 @@ export type User = {
   createdAt: string;
 };
 
+export type UserRole = "student" | "admin";
+
 export type Profile = {
   avatar: string | null;
+  /** Полный адрес своего фото или null (lib/api достраивает путь backend до адреса). */
+  photoUrl: string | null;
+  /** Полный адрес обложки или null. */
+  coverUrl: string | null;
   locale: string;
   timezone: string;
   dailyGoalXp: number;
@@ -25,8 +31,9 @@ export type Stats = {
 
 export type AuthResult = { token: string; user: User };
 
-export type Me = { user: User; profile: Profile; stats: Stats };
+/** `role` приходит только в /auth/me (миграция 012 backend). */
+export type Me = { user: User & { role: UserRole }; profile: Profile; stats: Stats };
 
 export type RegisterBody = { email: string; password: string; name: string };
 export type LoginBody = { email: string; password: string };
-export type UpdateMeBody = Partial<{ name: string; avatar: string | null; timezone: string; dailyGoalXp: number }>;
+export type UpdateMeBody = Partial<{ name: string; avatar: string | null; locale: "ky" | "ru" | "en"; timezone: string; dailyGoalXp: number }>;

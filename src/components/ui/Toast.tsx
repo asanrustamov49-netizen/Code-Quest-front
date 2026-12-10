@@ -2,6 +2,7 @@
 
 import { Award, CircleAlert, X, Zap } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useI18n } from "@/hooks/i18n/useI18n";
 import { cn } from "@/utils/cn";
 import { CheckMark } from "./CheckMark";
 
@@ -53,13 +54,14 @@ export function useToast() {
 }
 
 const KIND_STYLE: Record<ToastKind, { icon: ReactNode; iconBox: string }> = {
-  xp: { icon: <Zap className="size-5" />, iconBox: "bg-violet text-on-primary" },
+  xp: { icon: <Zap className="size-5" />, iconBox: "tile-violet" },
   achievement: { icon: <Award className="size-5 animate-pop" />, iconBox: "bg-violet-soft text-violet" },
   success: { icon: <CheckMark className="size-5" />, iconBox: "bg-success text-on-primary" },
   error: { icon: <CircleAlert className="size-5" />, iconBox: "bg-danger-soft text-danger" },
 };
 
 function ToastView({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) => void }) {
+  const { t } = useI18n();
   useEffect(() => {
     const timer = setTimeout(() => onDismiss(item.id), DURATION_MS);
     return () => clearTimeout(timer);
@@ -71,7 +73,7 @@ function ToastView({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
       role={item.kind === "error" ? "alert" : "status"}
       className={cn(
         "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-card border bg-surface p-3 pr-2 animate-toast-in",
-        item.kind === "achievement" ? "border-violet shadow-[0_3px_0_var(--c-violet-soft)]" : "border-line shadow-[0_3px_0_var(--c-line)]",
+        item.kind === "achievement" ? "border-violet shadow-raise" : "border-line shadow-raise",
       )}
     >
       <span className={cn("grid size-9 shrink-0 place-items-center rounded-control", style.iconBox)} aria-hidden>
@@ -84,7 +86,7 @@ function ToastView({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
       <button
         type="button"
         onClick={() => onDismiss(item.id)}
-        aria-label="Закрыть уведомление"
+        aria-label={t.shell.closeToast}
         className="grid size-7 place-items-center rounded-md text-ink-3 hover:bg-sunken hover:text-ink"
       >
         <X className="size-4" aria-hidden />

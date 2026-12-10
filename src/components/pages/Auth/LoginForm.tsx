@@ -8,9 +8,11 @@ import { useLogin } from "@/hooks/auth/useLogin";
 import { FormAlert } from "./FormAlert";
 import { PasswordInput } from "./PasswordInput";
 import { apiFieldErrors, hasErrors, validateLogin, type FieldErrors } from "./validation";
+import { useI18n } from "@/hooks/i18n/useI18n";
 
 /** Вход. После успеха переход делает страница: она следит за появлением токена. */
 export function LoginForm({ initialEmail }: { initialEmail: string }) {
+  const { t } = useI18n();
   const { login, status, error } = useLogin();
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
@@ -18,7 +20,7 @@ export function LoginForm({ initialEmail }: { initialEmail: string }) {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const errors = validateLogin({ email, password });
+    const errors = validateLogin({ email, password }, t.auth.validation);
     setFieldErrors(errors);
     if (hasErrors(errors)) return;
     const result = await login({ email: email.trim(), password });
@@ -47,7 +49,7 @@ export function LoginForm({ initialEmail }: { initialEmail: string }) {
         error={shownErrors.email}
       />
       <PasswordInput
-        label="Пароль"
+        label={t.auth.password}
         name="password"
         autoComplete="current-password"
         value={password}
@@ -58,7 +60,7 @@ export function LoginForm({ initialEmail }: { initialEmail: string }) {
         error={shownErrors.password}
       />
       <Button type="submit" size="lg" fullWidth state={status} icon={<LogIn className="size-4" />} className="mt-1">
-        {status === "loading" ? "Входим…" : status === "success" ? "Готово" : "Войти"}
+        {t.auth.login[status === "loading" || status === "success" ? status : "idle"]}
       </Button>
     </form>
   );

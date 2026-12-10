@@ -1,8 +1,12 @@
+/* Hallmark · v2.0.0 · redesign: full (landing + app) · theme: brand «Маршрут к вершине» (развитие «Чертежа») · genre: playful · signature: топографическая карта вершины с маршрутом курса (ui/Art.tsx) */
+/* critique: брендовая палитра сохранена (кобальт/фиолетовый — требование ТЗ); клетка только на лендинге и пустых состояниях; моно — код и XP */
+/* waive 19: тире в русском и кыргызском тексте — норма пунктуации языка, не AI-приём · waive 54: SectionHeading рендерит <h2>, ложное срабатывание статического разбора */
 @import "tailwindcss";
 
 /*
- * Дизайн-система CodeQuest — «Чертёж»: светлая бумага в клетку, кобальтовые чернила,
- * голубой для прогресса, фиолетовый — маркер текущего и наград.
+ * Дизайн-система CodeQuest — «Маршрут к вершине»: кобальт — единственный цвет действия,
+ * голубой — маршрут, прогресс и текущий шаг (shadow-glow), фиолетовый — флажок и награды.
+ * Глубина — shadow-raise у главных поверхностей; графика — горизонтали и вершина из ui/Art.tsx. Кнопки плоские (2026-12-05, кабинет в духе современных дашбордов): мягкая тень вместо толстой нижней.
  * Компоненты берут цвета только из токенов ниже (bg-surface, text-ink, border-line…),
  * поэтому тёмная тема переключается одним атрибутом data-theme на <html>.
  */
@@ -11,62 +15,92 @@
 
 :root {
   color-scheme: light;
-  --c-paper: #f4f7fc;
-  --c-grid: #e2e9f5;
+  --c-paper: #f3f5fa;
+  --c-grid: #e3e8f2;
   --c-surface: #ffffff;
-  --c-sunken: #ebf1fa;
-  --c-line: #d3deef;
-  --c-line-strong: #b4c5e3;
-  --c-ink: #14224a;
-  --c-ink-2: #46557d;
-  --c-ink-3: #6b7ca5;
+  --c-sunken: #f1f4f9;
+  --c-line: #e3e8f1;
+  --c-line-strong: #7a86a8;
+  --c-ink: #0f1830;
+  --c-ink-2: #43517a;
+  --c-ink-3: #536184;
   --c-primary: #2447d6;
-  --c-primary-hover: #1d3bbb;
+  --c-primary-hover: #1c39b4;
   --c-primary-edge: #162d91;
-  --c-primary-soft: #e3eaff;
+  --c-primary-soft: #eaeeff;
   --c-on-primary: #ffffff;
-  --c-sky: #0b93c4;
+  --c-sky: #07739a;
   --c-sky-soft: #ddf3fb;
-  --c-violet: #6d4ae8;
+  --c-violet: #6a3fe6;
   --c-violet-edge: #4f2fbf;
-  --c-violet-soft: #ece6ff;
-  --c-success: #17834a;
+  --c-violet-soft: #efe9ff;
+  --c-success: #13703d;
   --c-success-soft: #dcf3e6;
-  --c-danger: #c8312f;
+  --c-danger: #b42a28;
   --c-danger-soft: #fbe3e2;
-  --c-warning: #a8670a;
+  --c-warning: #8f5308;
   --c-warning-soft: #fcefd6;
   --c-focus: #2447d6;
+  /* Подложка под модальным окном и тень всплывающих панелей. */
+  --c-scrim: #14224a59;
+  --c-shadow: #1a2a5c1a;
+  /* Свечение текущего шага маршрута. */
+  --c-glow: #07739a40;
+  /* Баннер главного действия (карточка «Продолжить»): насыщенный кобальт и текст на нём. */
+  --c-brand: #2343cc;
+  --c-brand-deep: #1a33a3;
+  --c-on-brand: #ffffff;
+  /* Кот-наставник: внутренняя сторона ушей и нос (голова — --c-primary, глаза — --c-surface). */
+  --c-cat-ear: #b39dff;
+  --c-cat-nose: #ff8fb1;
+  /* Глаза кота: тёмные в обеих темах (голова — светлый --c-primary в тёмной теме). */
+  --c-cat-eye: #0d1433;
+  /* Мягкие градиенты: размытая подсветка фона (лендинг, приветствие) и фирменный баннер. */
+  --g-wash: radial-gradient(60% 70% at 8% 0%, #d4ecff 0%, transparent 70%), radial-gradient(50% 60% at 50% 0%, #dfe5ff 0%, transparent 72%), radial-gradient(50% 65% at 95% 10%, #ebe1ff 0%, transparent 70%);
+  --g-brand: linear-gradient(120deg, #0a78b8 0%, #2447d6 48%, #6a3fe6 100%);
+  --g-brand-deep: linear-gradient(150deg, #1c39b4 0%, #4a2fc0 100%);
 }
 
+/* Тёмная тема: почти чёрные нейтральные поверхности (как у GitHub), цвет — только у акцентов. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --c-paper: #0d1530;
-  --c-grid: #16224a;
-  --c-surface: #131d3f;
-  --c-sunken: #0f1836;
-  --c-line: #26356a;
-  --c-line-strong: #34478a;
-  --c-ink: #e7ecff;
-  --c-ink-2: #aab7de;
-  --c-ink-3: #8090bd;
-  --c-primary: #5e7cff;
-  --c-primary-hover: #7690ff;
+  --c-paper: #0d1117;
+  --c-grid: #161b22;
+  --c-surface: #151b23;
+  --c-sunken: #10151c;
+  --c-line: #2a313b;
+  --c-line-strong: #4b5462;
+  --c-ink: #e6edf3;
+  --c-ink-2: #b7bfc9;
+  --c-ink-3: #8f98a3;
+  --c-primary: #8098ff;
+  --c-primary-hover: #97aaff;
   --c-primary-edge: #3a55d1;
-  --c-primary-soft: #1c2b66;
-  --c-on-primary: #ffffff;
-  --c-sky: #3cc3ee;
+  --c-primary-soft: #1b2550;
+  --c-on-primary: #0c1329;
+  --c-sky: #4cc6ef;
   --c-sky-soft: #10324a;
-  --c-violet: #9d84ff;
+  --c-violet: #a993ff;
   --c-violet-edge: #6c4ee0;
-  --c-violet-soft: #2a2160;
-  --c-success: #45c07d;
+  --c-violet-soft: #2b2262;
+  --c-success: #4cc483;
   --c-success-soft: #12372a;
-  --c-danger: #ff7a76;
+  --c-danger: #ff827d;
   --c-danger-soft: #3d1a22;
   --c-warning: #f0b44c;
   --c-warning-soft: #3a2a12;
   --c-focus: #8aa2ff;
+  --c-scrim: #010409b8;
+  --c-shadow: #000000a0;
+  --c-glow: #4cc6ef4d;
+  --c-brand: #2a3a9e;
+  --c-brand-deep: #1f2c7c;
+  --c-on-brand: #ffffff;
+  --c-cat-ear: #c9b6ff;
+  --c-cat-nose: #ff9fbe;
+  --g-wash: radial-gradient(60% 60% at 8% 0%, color-mix(in srgb, var(--c-primary) 9%, transparent) 0%, transparent 70%), radial-gradient(50% 60% at 95% 6%, color-mix(in srgb, var(--c-violet) 8%, transparent) 0%, transparent 70%);
+  --g-brand: linear-gradient(120deg, #0b5f94 0%, #2a3ab0 50%, #5634c4 100%);
+  --g-brand-deep: linear-gradient(150deg, #1f2c7c 0%, #3a2590 100%);
 }
 
 @theme inline {
@@ -96,19 +130,31 @@
   --color-warning: var(--c-warning);
   --color-warning-soft: var(--c-warning-soft);
   --color-focus: var(--c-focus);
+  --color-scrim: var(--c-scrim);
+  --color-brand: var(--c-brand);
+  --color-brand-deep: var(--c-brand-deep);
+  --color-on-brand: var(--c-on-brand);
 
   --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --radius-control: 10px;
-  --radius-card: 14px;
+  /* Вес шрифта легче стандартного: Golos Text вариативный, поэтому промежуточные значения рисуются честно. */
+  --font-weight-medium: 480;
+  --font-weight-semibold: 560;
+  --font-weight-bold: 640;
+
+  --shadow-raise: 0 1px 2px var(--c-shadow), 0 12px 32px -16px var(--c-shadow);
+  --shadow-soft: 0 1px 2px var(--c-shadow);
+  --shadow-glow: 0 0 0 1px var(--c-sky), 0 0 0 5px var(--c-glow), 0 16px 36px -20px var(--c-glow);
 
   /* Игровые микроанимации: только в ответ на действие ученика. */
   --animate-xp-rise: xp-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-msg-in: msg-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-shake: shake 0.4s ease-in-out;
   --animate-draw: draw 0.5s ease-out forwards;
   --animate-toast-in: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-menu-in: menu-in 0.12s ease-out;
 
   @keyframes xp-rise {
     0% { opacity: 0; transform: translateY(6px) scale(0.8); }
@@ -132,16 +178,46 @@
     from { opacity: 0; transform: translateY(12px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     background: var(--c-paper);
     color: var(--c-ink);
   }
+  /* Скроллбар как в macOS: тонкий скруглённый ползунок без дорожки, ярче при наведении.
+     Chrome/Safari — ::-webkit-scrollbar (scrollbar-color его отключил бы), Firefox — scrollbar-width/color. */
+  ::-webkit-scrollbar { width: 11px; height: 11px; background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: color-mix(in srgb, var(--c-ink) 18%, transparent);
+    transition: background-color 0.2s;
+  }
+  :hover::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--c-ink) 30%, transparent); }
+  ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--c-ink) 48%, transparent); border-width: 2px; }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c-ink) 28%, transparent) transparent; }
+  }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+  /* Плавность: цвет, фон, рамка, тень и сдвиг меняются мягко у всего интерактивного (не transition: all). */
+  a, button, input, select, textarea, [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   :focus-visible {
     outline: 2px solid var(--c-focus);
@@ -169,3 +245,656 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Кот-наставник (components/ui/CatMascot.tsx). Hallmark · component: mascot · moods 6 · transform/opacity only · reduced motion = still */
+
+.cat-root {
+  display: inline-block;
+  line-height: 0;
+}
+
+.cat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cat-head,
+.cat-eyes,
+.cat-blink,
+.cat-ear,
+.cat-dot {
+  transform-box: fill-box;
+}
+
+.cat-head {
+  transform-origin: 50% 90%;
+  transition: transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.cat-eyes {
+  transform: translate(var(--lx, 0px), var(--ly, 0px));
+  transition: transform 180ms ease-out;
+}
+
+.cat-blink {
+  transform-origin: 50% 50%;
+  animation: cat-blink 5.2s infinite;
+}
+
+.cat-ear {
+  transform-origin: 50% 100%;
+}
+
+/*.cat-idle: дышит, иногда дёргает ухом */
+.cat-idle .cat-head {
+  animation: cat-sway 7s ease-in-out infinite;
+}
+.cat-idle .cat-earL {
+  animation: cat-twitch 9s ease-in-out infinite;
+}
+
+/*.cat-happy: один прыжок радости */
+.cat-happy .cat-head {
+  animation: cat-hop 900ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+/*.cat-cheer: два прыжка и оба уха */
+.cat-cheer .cat-head {
+  animation: cat-hop 800ms cubic-bezier(0.3, 0.7, 0.4, 1) 2 both;
+}
+.cat-cheer .cat-ear {
+  animation: cat-wiggle 400ms ease-in-out 3;
+}
+
+/*.cat-thinking: голова наклонена, точки «думаю» */
+.cat-thinking .cat-head {
+  transform: rotate(-6deg);
+}
+.cat-thinking .cat-dot {
+  animation: cat-pulse 1.2s ease-in-out infinite;
+}
+.cat-thinking .cat-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cat-thinking .cat-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/*.cat-oops: короткое «ой», без осуждения */
+.cat-oops .cat-head {
+  animation: cat-shake 450ms ease-in-out both;
+}
+
+/*.cat-sleep: медленное дыхание */
+.cat-sleep .cat-head {
+  animation: cat-breathe 4s ease-in-out infinite;
+}
+
+/* Кот в полный рост (full): дышит телом, водит хвостом; радость — прыгает весь. */
+.cat-figure,
+.cat-body,
+.cat-tail {
+  transform-box: fill-box;
+}
+.cat-body {
+  transform-origin: 50% 100%;
+  animation: cat-breathe 4.5s ease-in-out infinite;
+}
+.cat-tail {
+  transform-origin: 0% 100%;
+  animation: cat-tail 3.6s ease-in-out infinite;
+}
+.cat-figure {
+  transform-origin: 50% 100%;
+}
+.cat-full.cat-happy .cat-head,
+.cat-full.cat-cheer .cat-head {
+  animation: none;
+}
+.cat-full.cat-happy .cat-figure {
+  animation: cat-hop 900ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.cat-full.cat-cheer .cat-figure {
+  animation: cat-hop 800ms cubic-bezier(0.3, 0.7, 0.4, 1) 2 both;
+}
+.cat-cheer .cat-tail {
+  animation: cat-tail 600ms ease-in-out 4;
+}
+.cat-oops .cat-tail {
+  animation: none;
+  transform: rotate(-12deg);
+}
+.cat-sleep .cat-tail {
+  animation: none;
+}
+.cat-sleep .cat-body {
+  animation-duration: 6s;
+}
+.cat-sleep .cat-dot {
+  animation: cat-pulse 2.4s ease-in-out infinite;
+}
+.cat-sleep .cat-dot:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.cat-walk .cat-figure {
+  animation: cat-step 360ms ease-in-out infinite;
+}
+@keyframes cat-tail {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes cat-step {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3%) rotate(-2deg); }
+  75% { transform: translateY(-3%) rotate(2deg); }
+}
+
+@keyframes cat-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+@keyframes cat-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes cat-twitch {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  93% { transform: rotate(-12deg); }
+  96% { transform: rotate(4deg); }
+}
+@keyframes cat-hop {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-8%); }
+  55% { transform: translateY(0); }
+  72% { transform: translateY(-2.5%); }
+  100% { transform: translateY(0); }
+}
+@keyframes cat-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes cat-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes cat-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-3%) rotate(-3deg); }
+  75% { transform: translateX(3%) rotate(3deg); }
+}
+@keyframes cat-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-root * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cat-eyes {
+    transform: none;
+  }
+}
+
+/* ===== Настройки внешнего вида (профиль → «Внешний вид»): атрибуты на <html> ставит themeScript до отрисовки. ===== */
+/* Любая палитра кроме кобальта: второй цвет (--c-violet), уши кота, фон и баннер выводятся из её цветов. */
+[data-accent] {
+  --c-cat-ear: color-mix(in srgb, var(--c-violet) 45%, #ffffff);
+  --c-glow: color-mix(in srgb, var(--c-primary) 28%, transparent);
+  --g-wash: radial-gradient(60% 70% at 8% 0%, color-mix(in srgb, var(--c-primary) 16%, transparent) 0%, transparent 70%), radial-gradient(50% 65% at 95% 10%, color-mix(in srgb, var(--c-violet) 16%, transparent) 0%, transparent 70%);
+  --g-brand: linear-gradient(135deg, var(--c-brand) 0%, var(--c-primary) 55%, var(--c-violet) 100%);
+  --g-brand-deep: linear-gradient(160deg, var(--c-brand-deep) 0%, var(--c-brand) 100%);
+}
+:root[data-theme="dark"][data-accent], [data-theme="dark"] [data-accent] {
+  --c-cat-ear: color-mix(in srgb, var(--c-violet) 60%, #ffffff);
+  --g-wash: radial-gradient(60% 60% at 8% 0%, color-mix(in srgb, var(--c-primary) 9%, transparent) 0%, transparent 70%), radial-gradient(50% 60% at 95% 6%, color-mix(in srgb, var(--c-violet) 8%, transparent) 0%, transparent 70%);
+  --g-brand: linear-gradient(135deg, var(--c-brand-deep) 0%, var(--c-brand) 100%);
+}
+[data-accent="violet"] {
+  --c-violet: #a21caf; --c-violet-edge: #86198f; --c-violet-soft: #fae8ff;
+  --c-primary: #6a3fe6; --c-primary-hover: #5a30d0; --c-primary-edge: #4521a8; --c-primary-soft: #f0eaff;
+  --c-on-primary: #ffffff; --c-focus: #6a3fe6; --c-brand: #5b36d6; --c-brand-deep: #4325a8;
+  --g-brand: linear-gradient(135deg, #5b36d6 0%, #6a3fe6 55%, #7d4be8 100%);
+  --g-brand-deep: linear-gradient(160deg, #4521a8 0%, #3a2fae 100%);
+}
+[data-accent="teal"] {
+  --c-violet: #0369a1; --c-violet-edge: #075985; --c-violet-soft: #e0f2fe;
+  --c-primary: #0f766e; --c-primary-hover: #0d625b; --c-primary-edge: #0a4a45; --c-primary-soft: #e2f5f2;
+  --c-on-primary: #ffffff; --c-focus: #0f766e; --c-brand: #0e6a63; --c-brand-deep: #0a4f4a;
+  --g-brand: linear-gradient(135deg, #0e6a63 0%, #0f766e 50%, #07739a 100%);
+  --g-brand-deep: linear-gradient(160deg, #0a4f4a 0%, #0b4d66 100%);
+}
+[data-accent="rose"] {
+  --c-violet: #c2410c; --c-violet-edge: #9a3412; --c-violet-soft: #ffedd5;
+  --c-primary: #be185d; --c-primary-hover: #9d174d; --c-primary-edge: #7a1240; --c-primary-soft: #fde8f0;
+  --c-on-primary: #ffffff; --c-focus: #be185d; --c-brand: #b0165a; --c-brand-deep: #831245;
+  --g-brand: linear-gradient(135deg, #b0165a 0%, #be185d 50%, #9b2fae 100%);
+  --g-brand-deep: linear-gradient(160deg, #831245 0%, #5e1a7a 100%);
+}
+:root[data-theme="dark"][data-accent="violet"], [data-theme="dark"] [data-accent="violet"] {
+  --c-violet: #e879f9; --c-violet-edge: #a21caf; --c-violet-soft: #3d1240;
+  --c-primary: #a78bfa; --c-primary-hover: #c4b5fd; --c-primary-edge: #6d4ee0; --c-primary-soft: #2b1f5e;
+  --c-on-primary: #160c33; --c-focus: #b9a2ff; --c-brand: #3f2c9e; --c-brand-deep: #2e2475;
+  --g-brand: linear-gradient(135deg, #3f2c9e 0%, #4a2c9e 100%);
+  --g-brand-deep: linear-gradient(160deg, #2e2475 0%, #241c5c 100%);
+}
+:root[data-theme="dark"][data-accent="teal"], [data-theme="dark"] [data-accent="teal"] {
+  --c-violet: #38bdf8; --c-violet-edge: #0369a1; --c-violet-soft: #0c2d48;
+  --c-primary: #2dd4bf; --c-primary-hover: #5eead4; --c-primary-edge: #0f766e; --c-primary-soft: #0f3b38;
+  --c-on-primary: #04201d; --c-focus: #5eead4; --c-brand: #0e5c56; --c-brand-deep: #0a4541;
+  --g-brand: linear-gradient(135deg, #0e5c56 0%, #0b4d66 100%);
+  --g-brand-deep: linear-gradient(160deg, #0a4541 0%, #0a3a4d 100%);
+}
+:root[data-theme="dark"][data-accent="rose"], [data-theme="dark"] [data-accent="rose"] {
+  --c-violet: #fb923c; --c-violet-edge: #c2410c; --c-violet-soft: #43200c;
+  --c-primary: #fb7aa8; --c-primary-hover: #fd9cc0; --c-primary-edge: #be185d; --c-primary-soft: #4a1630;
+  --c-on-primary: #2a0716; --c-focus: #fd9cc0; --c-brand: #8a1450; --c-brand-deep: #6a103e;
+  --g-brand: linear-gradient(135deg, #8a1450 0%, #6a1d7e 100%);
+  --g-brand-deep: linear-gradient(160deg, #6a103e 0%, #4a1660 100%);
+}
+/* Новые палитры: баннер и фон выводятся общим правилом :root[data-accent] выше. */
+[data-accent="amber"] {
+  --c-primary: #b45309; --c-primary-hover: #92400e; --c-primary-edge: #78350f; --c-primary-soft: #fef3c7;
+  --c-on-primary: #ffffff; --c-focus: #b45309; --c-brand: #a54a08; --c-brand-deep: #7c2d12;
+  --c-violet: #be123c; --c-violet-edge: #9f1239; --c-violet-soft: #ffe4e6;
+}
+[data-accent="forest"] {
+  --c-primary: #15803d; --c-primary-hover: #166534; --c-primary-edge: #14532d; --c-primary-soft: #dcfce7;
+  --c-on-primary: #ffffff; --c-focus: #15803d; --c-brand: #157239; --c-brand-deep: #14532d;
+  --c-violet: #0e7490; --c-violet-edge: #155e75; --c-violet-soft: #cffafe;
+}
+[data-accent="sky"] {
+  --c-primary: #0369a1; --c-primary-hover: #075985; --c-primary-edge: #0c4a6e; --c-primary-soft: #e0f2fe;
+  --c-on-primary: #ffffff; --c-focus: #0369a1; --c-brand: #035f91; --c-brand-deep: #0c4a6e;
+  --c-violet: #4f46e5; --c-violet-edge: #4338ca; --c-violet-soft: #e0e7ff;
+}
+[data-accent="grape"] {
+  --c-primary: #7e22ce; --c-primary-hover: #6b21a8; --c-primary-edge: #581c87; --c-primary-soft: #f3e8ff;
+  --c-on-primary: #ffffff; --c-focus: #7e22ce; --c-brand: #701fb8; --c-brand-deep: #581c87;
+  --c-violet: #db2777; --c-violet-edge: #be185d; --c-violet-soft: #fce7f3;
+}
+[data-accent="slate"] {
+  --c-primary: #475569; --c-primary-hover: #334155; --c-primary-edge: #1e293b; --c-primary-soft: #e2e8f0;
+  --c-on-primary: #ffffff; --c-focus: #475569; --c-brand: #3f4b5e; --c-brand-deep: #1e293b;
+  --c-violet: #2447d6; --c-violet-edge: #1c39b4; --c-violet-soft: #eaeeff;
+}
+:root[data-theme="dark"][data-accent="amber"], [data-theme="dark"] [data-accent="amber"] {
+  --c-primary: #fbbf24; --c-primary-hover: #fcd34d; --c-primary-edge: #b45309; --c-primary-soft: #3d2a0a;
+  --c-on-primary: #241603; --c-focus: #fcd34d; --c-brand: #8a3f0a; --c-brand-deep: #5e2a08;
+  --c-violet: #fb7185; --c-violet-edge: #be123c; --c-violet-soft: #451421;
+}
+:root[data-theme="dark"][data-accent="forest"], [data-theme="dark"] [data-accent="forest"] {
+  --c-primary: #4ade80; --c-primary-hover: #86efac; --c-primary-edge: #15803d; --c-primary-soft: #0f3320;
+  --c-on-primary: #052e16; --c-focus: #86efac; --c-brand: #14593a; --c-brand-deep: #0d3f29;
+  --c-violet: #22d3ee; --c-violet-edge: #0e7490; --c-violet-soft: #0b3340;
+}
+:root[data-theme="dark"][data-accent="sky"], [data-theme="dark"] [data-accent="sky"] {
+  --c-primary: #38bdf8; --c-primary-hover: #7dd3fc; --c-primary-edge: #0369a1; --c-primary-soft: #0c2d48;
+  --c-on-primary: #04192b; --c-focus: #7dd3fc; --c-brand: #0b4f7a; --c-brand-deep: #0a3a5a;
+  --c-violet: #a5b4fc; --c-violet-edge: #4f46e5; --c-violet-soft: #232a66;
+}
+:root[data-theme="dark"][data-accent="grape"], [data-theme="dark"] [data-accent="grape"] {
+  --c-primary: #c084fc; --c-primary-hover: #d8b4fe; --c-primary-edge: #7e22ce; --c-primary-soft: #2e1350;
+  --c-on-primary: #1c0633; --c-focus: #d8b4fe; --c-brand: #5b1a96; --c-brand-deep: #431270;
+  --c-violet: #f472b6; --c-violet-edge: #be185d; --c-violet-soft: #48122f;
+}
+:root[data-theme="dark"][data-accent="slate"], [data-theme="dark"] [data-accent="slate"] {
+  --c-primary: #cbd5e1; --c-primary-hover: #e2e8f0; --c-primary-edge: #64748b; --c-primary-soft: #1e293b;
+  --c-on-primary: #0f172a; --c-focus: #e2e8f0; --c-brand: #334155; --c-brand-deep: #1e293b;
+  --c-violet: #8098ff; --c-violet-edge: #3a55d1; --c-violet-soft: #1d2a63;
+}
+/* Базовый размер — 15px: плотнее и спокойнее; «Мелкий» и «Крупный» — шаг вокруг него. */
+/* Кобальт как явная палитра — для страницы со своей палитрой, когда у сайта другая (у <html> атрибута нет). */
+[data-accent="cobalt"] {
+  --c-primary: #2447d6; --c-primary-hover: #1c39b4; --c-primary-edge: #162d91; --c-primary-soft: #eaeeff;
+  --c-on-primary: #ffffff; --c-focus: #2447d6; --c-brand: #2343cc; --c-brand-deep: #1a33a3;
+  --c-violet: #6a3fe6; --c-violet-edge: #4f2fbf; --c-violet-soft: #efe9ff; --c-cat-ear: #b39dff; --c-glow: #07739a40;
+  --g-brand: linear-gradient(120deg, #0a78b8 0%, #2447d6 48%, #6a3fe6 100%);
+  --g-brand-deep: linear-gradient(150deg, #1c39b4 0%, #4a2fc0 100%);
+}
+:root[data-theme="dark"][data-accent="cobalt"], [data-theme="dark"] [data-accent="cobalt"] {
+  --c-primary: #8098ff; --c-primary-hover: #97aaff; --c-primary-edge: #3a55d1; --c-primary-soft: #1b2550;
+  --c-on-primary: #0c1329; --c-focus: #8aa2ff; --c-brand: #2a3a9e; --c-brand-deep: #1f2c7c;
+  --c-violet: #a993ff; --c-violet-edge: #6c4ee0; --c-violet-soft: #2b2262; --c-cat-ear: #c9b6ff; --c-glow: #4cc6ef4d;
+  --g-brand: linear-gradient(120deg, #0b5f94 0%, #2a3ab0 50%, #5634c4 100%);
+  --g-brand-deep: linear-gradient(150deg, #1f2c7c 0%, #3a2590 100%);
+}
+/* базовый шрифт 14px: интерфейс плотнее, больше места под содержимое */
+:root { font-size: 87.5%; }
+:root[data-text="sm"] { font-size: 81.25%; }
+:root[data-text="lg"] { font-size: 100%; }
+:root[data-wash="off"], :root[data-wash="off"] [data-accent] { --g-wash: none; }
+/* «Логотип и значки в цвете палитры» выключено: знак, кот и значки опыта остаются в фирменном кобальте. */
+:root[data-brand="fixed"] :is(.brand-fixed, .cat-root) {
+  --c-primary: #2447d6; --c-violet: #6a3fe6; --c-violet-edge: #4f2fbf; --c-cat-ear: #b39dff;
+}
+:root[data-theme="dark"][data-brand="fixed"] :is(.brand-fixed, .cat-root) {
+  --c-primary: #8098ff; --c-violet: #a993ff; --c-violet-edge: #6c4ee0; --c-cat-ear: #c9b6ff;
+}
+:root[data-cat="off"] .cat-root { display: none; }
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ===== Лендинг: плавная прокрутка к разделам и появление секций при прокрутке ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+:root[data-motion="reduce"] { scroll-behavior: auto; }
+/* Скрываем только после того, как JS «взвёл» элемент: без скриптов всё видно сразу. */
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-armed.reveal-in { opacity: 1; transform: none; }
+
+/* ===== Смена темы: новая тема растекается от кнопки мягким «живым» краем ===== */
+@property --vt-reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.theme-vt::view-transition-old(root),
+.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-vt::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-reveal) - 140px), rgb(0 0 0 / 0.55) calc(var(--vt-reveal) - 60px), transparent var(--vt-reveal));
+  mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-reveal) - 140px), rgb(0 0 0 / 0.55) calc(var(--vt-reveal) - 60px), transparent var(--vt-reveal));
+  animation: theme-spread 1.1s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+@keyframes theme-spread {
+  from { --vt-reveal: 0px; }
+  to { --vt-reveal: var(--vt-r); }
+}
+
+/* ===== Сайдбар: плашки активного раздела и наведения плавно переезжают между пунктами ===== */
+.nav-pill {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  will-change: transform;
+}
+.nav-pill-active {
+  background: linear-gradient(90deg, var(--c-primary-soft) 0%, color-mix(in oklab, var(--c-primary-soft) 55%, transparent) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-primary) 14%, transparent), 0 1px 2px color-mix(in oklab, var(--c-primary) 12%, transparent);
+}
+.nav-pill-active::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 999px;
+  background-image: var(--g-brand);
+}
+/* Тёмная тема: активный пункт — светлый нейтральный слой и полоска цвета палитры, текст белый, иконка в цвете. */
+[data-theme="dark"] .nav-pill-active {
+  background: color-mix(in oklab, var(--c-ink) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-ink) 6%, transparent);
+  color: var(--c-ink);
+}
+[data-theme="dark"] .nav-pill-active > svg { color: var(--c-primary); }
+[data-theme="dark"] .nav-pill-active::before { background-image: none; background-color: var(--c-primary); }
+:root[data-theme="dark"][data-sidebar="mini"] .sb-item.nav-pill-active { background: color-mix(in oklab, var(--c-ink) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-ink) 8%, transparent); }
+
+/* ===== Полоса загрузки при переходе между разделами ===== */
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background-image: var(--g-brand);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-progress.is-run {
+  opacity: 1;
+  animation: nav-progress-run 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+.nav-progress.is-done {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: transform 0.2s ease-out, opacity 0.3s ease 0.15s;
+}
+@keyframes nav-progress-run {
+  from { transform: scaleX(0.04); }
+  to { transform: scaleX(0.88); }
+}
+
+/* ===== Плавное появление страницы при переходе по меню ===== */
+.page-enter {
+  /* backwards, not both: a lingering transform would trap position:fixed children */
+  animation: page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+:root[data-motion="reduce"] .page-enter { animation: none; }
+
+/* ===== Сайдбар: полный (264px) / свёрнутый до иконок (76px). Анимация — только по нажатию (класс sb-anim). ===== */
+:root { --sb-w: 264px; }
+:root[data-sidebar="mini"] { --sb-w: 76px; }
+.app-sidebar { width: var(--sb-w); }
+:root[data-sidebar="mini"] .app-sidebar { padding-inline: 12px; }
+.sb-label { display: inline-block; white-space: nowrap; overflow: hidden; max-width: 200px; }
+:root[data-sidebar="mini"] .sb-label { max-width: 0; opacity: 0; }
+:root[data-sidebar="mini"] .sb-hide { display: none; }
+:root[data-sidebar="mini"] .sb-pad { padding: 8px; }
+:root[data-sidebar="mini"] .sb-center { justify-content: center; padding-inline: 0; }
+:root:not([data-sidebar="mini"]) .sb-only-mini { display: none; }
+:root[data-sidebar="mini"] .sb-stack { flex-direction: column; gap: 12px; }
+.sb-anim .app-sidebar { transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.sb-group-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease; }
+.sb-group-body[data-open="false"] { grid-template-rows: 0fr; opacity: 0; }
+.sb-group-body > * { min-height: 0; overflow: hidden; }
+:root[data-sidebar="mini"] .sb-group-body { grid-template-rows: 1fr; opacity: 1; }
+:root[data-sidebar="mini"] .sb-group-head { display: none; }
+:root:not([data-sidebar="mini"]) .sb-group-rule { display: none; }
+@media (prefers-reduced-motion: reduce) { .sb-group-body { transition: none; } }
+/* Содержимое страницы: свёрнутый сайдбар освобождает 188px — область становится шире на столько же. */
+.shell-content { --shell-max: 72rem; max-width: var(--shell-max); }
+.shell-content.shell-wide { --shell-max: 1400px; }
+:root[data-sidebar="mini"] .shell-content { max-width: max(calc(var(--shell-max) + 188px), 1600px); }
+.sb-anim .shell-content { transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Свёрнутый сайдбар: квадратные кнопки 44×44 по центру, без зазора под скрытую подпись */
+:root[data-sidebar="mini"] .sb-center { gap: 0; }
+:root[data-sidebar="mini"] .sb-item { width: 44px; height: 44px; margin-inline: auto; border-radius: 12px; }
+:root[data-sidebar="mini"] .sb-logo { width: 44px; height: 44px; margin-inline: auto; }
+/* низ свёрнутого меню: плитка уровня и аватар — в той же колонке 44px, что иконки разделов */
+:root[data-sidebar="mini"] .sb-level { width: 44px; height: 44px; padding: 0; margin-inline: auto; display: grid; place-items: center; background: transparent; }
+:root[data-sidebar="mini"] .sb-level > .sb-center { display: grid; place-items: center; }
+:root[data-sidebar="mini"] .sb-foot { justify-content: center; gap: 0; }
+:root[data-sidebar="mini"] .sb-foot > * { flex: none; }
+:root[data-sidebar="mini"] .sb-account { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; margin-inline: auto; border-radius: 12px; }
+:root[data-sidebar="mini"] .sb-item.nav-pill-active { background: var(--c-primary-soft); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-primary) 22%, transparent); }
+:root[data-sidebar="mini"] .nav-pill-active::before { left: -16px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; }
+/* Подсказка свёрнутого меню: появляется сразу, мягко (opacity + сдвиг) */
+.sb-tip { opacity: 0; transform: translateY(-50%); visibility: hidden; }
+.sb-tip[data-show="true"] { opacity: 1; visibility: visible; transition: opacity 0.1s ease; }
+.sb-tip::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; background: inherit; border-radius: 2px; transform: translateY(-50%) rotate(45deg); }
+.sb-anim .sb-label { transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+
+/* ===== Плитка «энергии» (уровень, XP): белая иконка; в тёмной теме фон темнее — иначе белый не читается ===== */
+.tile-violet { background: var(--c-violet); color: #fff; }
+:root[data-brand="fixed"] .tile-violet { background: #6a3fe6; }
+:root[data-theme="dark"][data-brand="fixed"] .tile-violet { background: #6c4ee0; }
+[data-theme="dark"] .tile-violet { background: var(--c-violet-edge); }
+
+/* ===== Живые значки шапки: огонь серии дрожит, молния вспыхивает при росте XP ===== */
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(0.97, 1.05) rotate(-2deg); }
+  60% { transform: scale(1.02, 0.97) rotate(1.5deg); }
+}
+.flame-live { transform-origin: 50% 90%; animation: flame-flicker 2.4s ease-in-out infinite; }
+@keyframes bolt-pop {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+  40% { transform: scale(1.3) rotate(-8deg); filter: drop-shadow(0 0 6px var(--c-violet)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+}
+.bolt-pop { animation: bolt-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .flame-live, .bolt-pop { animation: none; } }
+
+/* ===== Календарь активности (Dashboard/ActivityCalendar) =====
+   Оттенки — смесь --c-primary с фоном ячейки: палитра сайта меняется, календарь за ней. */
+/* Весь год помещается по ширине карточки: столбцы сжимаются (--heat-col: 0). На телефоне ячейка
+   не меньше 10px — сетка листается пальцем, но полосы прокрутки нет. */
+/* Квадратики как у GitHub: не меньше 9px. Шире карточка — растягиваются по ширине; уже — сетка
+   листается пальцем без полосы прокрутки и открывается на сегодняшней неделе. */
+.heat-grid { --heat-col: 9px; display: grid; grid-template-rows: auto repeat(7, auto); gap: 2px; width: 100%; min-width: max-content; }
+.heat-scroll { scrollbar-width: none; }
+
+/* ===== Настройки интерфейса (Settings → Оформление) ===== */
+:root[data-corners="sharp"] { --radius-field: 3px; --radius-control: 6px; --radius-card: 8px; --radius-panel: 10px; }
+:root[data-contrast="high"] { --c-ink-2: #222d52; --c-ink-3: #343f66; --c-line: #b6bfd3; --c-line-strong: #4d5878; }
+:root[data-theme="dark"][data-contrast="high"] { --c-ink-2: #e1e6ec; --c-ink-3: #c3cad3; --c-line: #4b5462; --c-line-strong: #8a94a3; }
+:root[data-links="underline"] main a:not([class*="rounded"]):not([class*="bg-"]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:root[data-codewrap="on"] .code-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+:root[data-kbd="off"] .kbd-hint { display: none !important; }
+/* переход к закреплённому ответу: короткая подсветка реплики */
+@keyframes msg-flash { 0%, 40% { background: var(--c-primary-soft); } 100% { background: transparent; } }
+.msg-flash { animation: msg-flash 1.6s ease-out; }
+:root[data-motion="reduce"] .msg-flash { animation: none; }
+.heat-scroll::-webkit-scrollbar { display: none; }
+.heat-cell[data-future] { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-ink) 5%, transparent); }
+.heat-label { font-size: 11px; color: var(--c-ink-3); white-space: nowrap; }
+/* дни недели остаются видны, когда сетка прокручена на телефоне */
+.heat-day { position: sticky; left: 0; z-index: 1; align-self: stretch; display: flex; align-items: center; padding-right: 4px; background: var(--c-surface); }
+.heat-cell { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--c-sunken); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-ink) 7%, transparent); transition: box-shadow 0.1s ease; }
+.heat-cell[data-level="1"] { background: color-mix(in oklab, var(--c-primary) 28%, var(--c-sunken)); }
+.heat-cell[data-level="2"] { background: color-mix(in oklab, var(--c-primary) 52%, var(--c-sunken)); }
+.heat-cell[data-level="3"] { background: color-mix(in oklab, var(--c-primary) 76%, var(--c-sunken)); }
+.heat-cell[data-level="4"] { background: var(--c-primary); }
+.heat-cell[data-today] { box-shadow: 0 0 0 1px var(--c-surface), 0 0 0 2px var(--c-ink-3); }
+.heat-grid .heat-cell:hover { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c-ink) 45%, transparent); }
+.heat-tip { opacity: 0; visibility: hidden; transform: translate(-50%, calc(-100% - 8px)); }
+.heat-tip[data-show="true"] { opacity: 1; visibility: visible; transition: opacity 0.1s ease; }
+.heat-tip::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; border-radius: 2px; transform: translateX(-50%) rotate(45deg); }
+
+/* ===== Чат кота-наставника ===== */
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+.typing-dot { animation: typing 1s ease-in-out infinite; }
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ===== Быстрый поиск ===== */
+.search-dialog[open] { animation: search-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.search-dialog[open]::backdrop { animation: fade-in 0.2s ease; }
+@keyframes search-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ===== Лендинг: плавающие карточки иллюстрации ===== */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-y { animation: none; } }
+:root[data-motion="reduce"] .float-y { animation: none; }
+
+/* ===== Кот-компаньон: облачко фразы появляется и прячется мягко ===== */
+.companion-bubble { transform-origin: 100% 100%; transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s; }
+.companion-bubble-out { opacity: 0; transform: translateY(6px) scale(0.94); visibility: hidden; }
+.companion-bubble-in { opacity: 1; transform: none; visibility: visible; }
+.companion-cat { filter: drop-shadow(0 10px 14px var(--c-shadow)); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.companion-cat:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .companion-bubble, .companion-cat { transition: opacity 0.2s ease; } .companion-cat:hover { transform: none; } }
+
+/* ===== Подсказка при наведении (components/ui/Tip.tsx): с задержкой, без JS ===== */
+.ui-tip-box {
+  position: absolute; z-index: 60; left: 50%; top: calc(100% + 8px);
+  width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 8px;
+  background: var(--c-ink); color: var(--c-paper); font-size: 12.5px; line-height: 1.35; font-weight: 450;
+  pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, -2px);
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0s linear 0.12s;
+}
+.ui-tip-box[data-side="top"] { top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 2px); }
+.ui-tip-box[data-align="end"] { left: auto; right: 0; transform: translateY(-2px); }
+.ui-tip:hover > .ui-tip-box, .ui-tip:has(:focus-visible) > .ui-tip-box {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition-delay: 0.35s, 0.35s, 0.35s;
+}
+.ui-tip:hover > .ui-tip-box[data-align="end"], .ui-tip:has(:focus-visible) > .ui-tip-box[data-align="end"] { transform: none; }
+@media (hover: none) { .ui-tip:hover > .ui-tip-box { opacity: 0; visibility: hidden; } }
+
+/* ===== Боковая панель (правила кота) ===== */
+.side-sheet[open] { animation: sheet-in 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+.side-sheet[open]::backdrop { animation: fade-in 0.2s ease; }
+@keyframes sheet-in { from { transform: translateX(24px); opacity: 0; } }
+.side-sheet-left[open] { animation-name: sheet-in-left; }
+@keyframes sheet-in-left { from { transform: translateX(-24px); opacity: 0; } }
+.confirm-dialog[open] { animation: fade-in 0.16s ease; }
+.confirm-dialog[open]::backdrop { animation: fade-in 0.2s ease; }
+.chat-menu { animation: fade-in 0.12s ease; }
+:root[data-motion="reduce"] .side-sheet-left[open], :root[data-motion="reduce"] .confirm-dialog[open], :root[data-motion="reduce"] .chat-menu { animation: none; }
+
+/* ===== Страница кота: фон на всю область, размер текста, «парящее» поле ввода (hooks/mentor/useMentorLook) ===== */
+:root { --mnav-h: calc(65px + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { :root { --mnav-h: 0px; } }
+.mentor-chat { --chat-fs: 15px; --chat-bg: var(--c-paper); background-color: var(--chat-bg); }
+.mentor-chat[data-chat-text="sm"] { --chat-fs: 13.5px; }
+.mentor-chat[data-chat-text="lg"] { --chat-fs: 17px; }
+.mentor-messages > li > p, .mentor-messages > li > div, .mentor-input { font-size: var(--chat-fs); }
+.mentor-messages > li > div p, .mentor-messages > li > div li { font-size: inherit; }
+.mentor-chat[data-backdrop="wash"], .mentor-swatch[data-backdrop="wash"] { background-image: var(--g-wash); background-color: var(--c-paper); }
+.mentor-chat[data-backdrop="plain"], .mentor-swatch[data-backdrop="plain"] { background: var(--c-paper); }
+.mentor-chat[data-backdrop="grid"], .mentor-swatch[data-backdrop="grid"] {
+  background-color: var(--c-paper);
+  background-image: linear-gradient(color-mix(in oklab, var(--c-primary) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--c-primary) 9%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.mentor-chat[data-backdrop="dots"], .mentor-swatch[data-backdrop="dots"] {
+  background-color: var(--c-paper);
+  background-image: radial-gradient(color-mix(in oklab, var(--c-primary) 22%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+/* узор не «едет» при прокрутке длинного разговора */
+.mentor-chat[data-backdrop] { background-attachment: fixed; }
+/* полоска сверху и поле снизу: лента мягко уходит под них */
+.mentor-bar { background: color-mix(in oklab, var(--c-paper) 94%, transparent); box-shadow: 0 1px 0 color-mix(in oklab, var(--c-ink) 6%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mentor-dock { background: linear-gradient(to top, var(--c-paper) 55%, color-mix(in oklab, var(--c-paper) 0%, transparent)); }
+.mentor-input-box { box-shadow: 0 1px 2px var(--c-shadow), 0 12px 32px -12px color-mix(in oklab, var(--c-ink) 22%, transparent); }
+.mentor-input-box:focus-within { box-shadow: 0 0 0 3px var(--c-primary-soft), 0 12px 32px -12px color-mix(in oklab, var(--c-primary) 30%, transparent); }
+.mentor-swatch[data-backdrop="grid"] { background-size: 10px 10px; }
+.mentor-swatch[data-backdrop="dots"] { background-size: 8px 8px; }
+
+/* Скругления — в обычном @theme (не inline): утилиты rounded-* читают переменную,
+   поэтому настройка «Скруглённые углы» (data-corners) меняет их на всём сайте. */
+@theme {
+  --radius-field: 6px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+}
+
+/* Гирлянда по верхнему краю шапки: лампочки мерцают по очереди; без анимаций — просто горят. */
+.garland { position: absolute; inset: 0 0 auto 0; height: 22px; pointer-events: none; overflow: hidden; }
+.garland-wire { position: absolute; inset: 0; width: 100%; height: 14px; color: var(--c-line-strong); }
+.garland-bulb {
+  position: absolute; top: 9px; width: 7px; height: 11px; margin-left: -3.5px;
+  border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--bulb) 70%, transparent);
+}
+.garland-bulb::before { content: ""; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 4px; border-radius: 1px; background: var(--c-line-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .garland-bulb { animation: bulb-twinkle 2.4s ease-in-out infinite; }
+}
+@keyframes bulb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
+/* подпись месяца не задаёт ширину столбца недели — текст выходит вправо поверх соседних */
+.heat-month { width: 0; overflow: visible; }
+/* подписи дней («пн», «ср») тоже не задают высоту строки — иначе квадратики раздуваются по ним */
+.heat-grid .heat-day { line-height: 0; }

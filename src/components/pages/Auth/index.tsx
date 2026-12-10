@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { Logo } from "@/components/layout/Logo";
@@ -11,8 +11,11 @@ import { useHasToken } from "@/hooks/auth/useHasToken";
 import { safeNextPath } from "@/utils/authRedirect";
 import { cn } from "@/utils/cn";
 import { AuthAside } from "./AuthAside";
+import { DemoLogin } from "./DemoLogin";
 import { LoginForm } from "./LoginForm";
 import { RegisterForm } from "./RegisterForm";
+import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
+import { useI18n } from "@/hooks/i18n/useI18n";
 
 type Mode = "login" | "register";
 
@@ -26,10 +29,11 @@ export default function Auth({ initialMode, next }: { initialMode: Mode; next: s
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const tabsId = useId();
+  const { t, path } = useI18n();
 
   useEffect(() => {
-    if (hasToken) router.replace(safeNextPath(next));
-  }, [hasToken, next, router]);
+    if (hasToken) router.replace(path(safeNextPath(next)));
+  }, [hasToken, next, path, router]);
 
   const switchTo = (target: Mode, withEmail = email) => {
     setEmail(withEmail);
@@ -37,14 +41,16 @@ export default function Auth({ initialMode, next }: { initialMode: Mode; next: s
   };
 
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-paper-grid">
+    <div className="flex min-h-dvh flex-1 flex-col bg-paper">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Logo />
         <div className="flex items-center gap-1">
-          <Link href="/" className="inline-flex h-9 items-center gap-1.5 rounded-control px-3 text-sm text-ink-2 hover:bg-sunken hover:text-ink">
+          {/* На узком экране — только стрелка: подпись на ky не помещается рядом с логотипом и переносится. */}
+          <Link href="/" className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-control px-2 text-sm whitespace-nowrap text-ink-2 hover:bg-sunken hover:text-ink sm:px-3">
             <ArrowLeft className="size-4" aria-hidden />
-            На главную
+            <span className="sr-only sm:not-sr-only">{t.auth.toHome}</span>
           </Link>
+          <LocaleSwitcher />
           <ThemeToggle />
         </div>
       </header>
@@ -53,12 +59,12 @@ export default function Auth({ initialMode, next }: { initialMode: Mode; next: s
         <AuthAside mode={mode} />
 
         <Card variant="raised" padding="lg" className="w-full max-w-md justify-self-center lg:max-w-none">
-          <h1 className="text-2xl font-semibold text-ink">{mode === "login" ? "Вход в CodeQuest" : "Регистрация"}</h1>
+          <h1 className="text-2xl font-semibold text-ink">{t.auth.title[mode]}</h1>
           <p className="mt-1.5 text-ink-2">
-            {mode === "login" ? "Продолжите с того места, где остановились." : "Прогресс, XP и серия сохранятся в вашем аккаунте."}
+            {t.auth.lead[mode]}
           </p>
 
-          <div role="tablist" aria-label="Вход или регистрация" className="mt-6 grid grid-cols-2 gap-1 rounded-control bg-sunken p-1">
+          <div role="tablist" aria-label={t.auth.tabs} className="mt-6 grid grid-cols-2 gap-1 rounded-control bg-sunken p-1">
             {(["login", "register"] as const).map((tab) => (
               <button
                 key={tab}
@@ -73,7 +79,7 @@ export default function Auth({ initialMode, next }: { initialMode: Mode; next: s
                   mode === tab ? "bg-surface text-ink shadow-[0_1px_0_var(--c-line-strong)]" : "text-ink-3 hover:text-ink",
                 )}
               >
-                {tab === "login" ? "Вход" : "Регистрация"}
+                {t.auth.tab[tab]}
               </button>
             ))}
           </div>
@@ -87,15 +93,16 @@ export default function Auth({ initialMode, next }: { initialMode: Mode; next: s
           </div>
 
           <p className="mt-6 text-center text-sm text-ink-2">
-            {mode === "login" ? "Ещё нет аккаунта? " : "Уже есть аккаунт? "}
+            {t.auth.switchQuestion[mode]}
             <button
               type="button"
               onClick={() => switchTo(mode === "login" ? "register" : "login")}
               className="font-medium text-primary underline-offset-2 hover:underline"
             >
-              {mode === "login" ? "Зарегистрироваться" : "Войти"}
+              {t.auth.switchAction[mode]}
             </button>
           </p>
+          <DemoLogin />
         </Card>
       </main>
     </div>
