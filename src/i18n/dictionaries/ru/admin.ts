@@ -1,0 +1,32 @@
+/** Админка (/admin): только для роли admin, проверяет backend. */
+const ru = {
+  lead: "Сводка платформы, ученики и статус курсов. Раздел видят только администраторы.",
+  loading: "Загружаем админку",
+  loadError: "Не удалось загрузить админку",
+  forbiddenTitle: "Нет доступа",
+  forbiddenText: "Этот раздел — только для администраторов. Войдите под аккаунтом администратора.",
+  toDashboard: "На главную",
+  overview: "Сводка",
+  users: "Пользователи",
+  usersNote: (admins: number) => `из них администраторов: ${admins}`,
+  newWeek: "Новые за 7 дней",
+  newWeekNote: "регистрации",
+  activeToday: "Активны сегодня",
+  activeTodayNote: "решали или учились",
+  submissions: "Попытки решений",
+  submissionsNote: (lessons: number) => `уроков в курсах: ${lessons}`,
+  courses: "Курсы",
+  coursesLead: "Черновик не виден ученикам: курс пропадает из каталога, прогресс сохраняется.",
+  coursesCount: (published: number, drafts: number) => `Опубликовано: ${published}, черновиков: ${drafts}`,
+  status: { published: "Опубликован", draft: "Черновик" },
+  courseMeta: (modules: number, lessons: number) => `Модулей: ${modules} · уроков: ${lessons}`,
+  publish: "Опубликовать",
+  unpublish: "Снять с публикации",
+  usersTitle: "Пользователи",
+  usersShown: (shown: number, total: number) => `Показаны новые: ${shown} из ${total}`,
+  columns: { name: "Имя", role: "Роль", level: "Уровень", xp: "XP", lastActive: "Был активен", joined: "Регистрация" },
+  role: { admin: "Админ", student: "Ученик" },
+  never: "ещё нет",
+};
+
+export default ru;

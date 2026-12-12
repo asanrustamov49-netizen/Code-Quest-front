@@ -83,7 +83,7 @@ export default function Settings() {
 
   if (!me) {
     return shell(
-      <div className="grid w-full max-w-[1440px] gap-6 lg:grid-cols-[220px_minmax(0,1fr)]" aria-busy="true" aria-label={pf.loading}>
+      <div className="grid w-full gap-6 lg:grid-cols-[220px_minmax(0,1fr)]" aria-busy="true" aria-label={pf.loading}>
         <div className="hidden h-48 animate-pulse rounded-card bg-line/60 lg:block" />
         <div className="flex flex-col gap-6">
           {Array.from({ length: 3 }, (_, i) => (
@@ -97,7 +97,7 @@ export default function Settings() {
   const { user, profile } = me;
 
   return shell(
-    <div className="flex w-full max-w-[1440px] flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       <header className="relative overflow-hidden rounded-card border border-line bg-surface px-5 py-5 shadow-raise sm:px-7">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[image:var(--g-wash)]" />
         <div className="relative flex items-center gap-4">

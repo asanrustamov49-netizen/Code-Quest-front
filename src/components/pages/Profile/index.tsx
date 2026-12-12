@@ -72,7 +72,7 @@ export default function Profile() {
 
   if (!me) {
     return shell(
-      <div className="flex max-w-3xl flex-col gap-6" aria-busy="true" aria-label={pf.loading}>
+      <div className="flex flex-col gap-6" aria-busy="true" aria-label={pf.loading}>
         <div className="h-24 w-2/3 animate-pulse rounded bg-line" />
         {Array.from({ length: 3 }, (_, i) => (
           <div key={i} className="h-48 animate-pulse rounded-card border border-line bg-surface" />

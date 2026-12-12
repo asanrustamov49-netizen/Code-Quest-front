@@ -107,7 +107,7 @@ export default function ProjectDetailPage({ projectId }: { projectId: number | n
 
   return shell(
     <>
-      <header className="flex max-w-3xl flex-col gap-3">
+      <header className="flex flex-col gap-3">
         <div>
           <p className="text-sm text-ink-3">{pr.note(project.position)}</p>
           <h2 className="mt-1.5 text-2xl font-semibold text-balance text-ink sm:text-[2rem] sm:leading-tight">{project.title}</h2>
@@ -122,7 +122,7 @@ export default function ProjectDetailPage({ projectId }: { projectId: number | n
       </header>
 
       {locked && (
-        <Card variant="plain" className="flex max-w-3xl items-start gap-3 border-dashed">
+        <Card variant="plain" className="flex items-start gap-3 border-dashed">
           <Lock className="mt-0.5 size-5 shrink-0 text-ink-3" aria-hidden />
           <div>
             <p className="font-medium text-ink">
@@ -139,7 +139,7 @@ export default function ProjectDetailPage({ projectId }: { projectId: number | n
       )}
 
       {project.status === "completed" && (
-        <Card variant="plain" className="flex max-w-3xl items-start gap-3 border-success/45 bg-success-soft">
+        <Card variant="plain" className="flex items-start gap-3 border-success/45 bg-success-soft">
           <Trophy className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
           <div>
             <p className="font-medium text-success">{pr.doneOn(project.completedAt ? formatDate(locale, project.completedAt) : null)}</p>

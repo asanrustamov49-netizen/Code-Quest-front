@@ -138,8 +138,8 @@ export default function LessonPage({ lessonId }: { lessonId: number | null }) {
           <div className="h-4 w-40 animate-pulse rounded bg-line" />
           <div className="h-9 w-2/3 animate-pulse rounded bg-line" />
         </div>
-        <div className="h-72 max-w-3xl animate-pulse rounded-card border border-line bg-surface" />
-        <div className="h-56 max-w-3xl animate-pulse rounded-card border border-line bg-surface" />
+        <div className="h-72 animate-pulse rounded-card border border-line bg-surface" />
+        <div className="h-56 animate-pulse rounded-card border border-line bg-surface" />
       </div>,
     );
   }
@@ -164,7 +164,7 @@ export default function LessonPage({ lessonId }: { lessonId: number | null }) {
 
   return shell(
     <div className={mentorContext ? "grid gap-8 xl:grid-cols-[minmax(0,1fr)_380px]" : "grid gap-8 xl:grid-cols-[minmax(0,1fr)_240px]"}>
-      <div className="flex min-w-0 max-w-3xl flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-8">
         <LessonHeader lesson={lesson} place={place} />
 
         <section id="theory" aria-label={l.theory} className="scroll-mt-24 rounded-card border border-line bg-surface p-5 sm:p-8">

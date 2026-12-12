@@ -1,22 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { Golos_Text, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import { DictionaryProvider } from "@/components/layout/DictionaryProvider";
 import { LocaleProvider } from "@/components/layout/LocaleProvider";
 import { TopProgressBar } from "@/components/layout/NavProgress";
 import { THEME_INIT_SCRIPT } from "@/components/layout/themeScript";
 import { ToastProvider } from "@/components/ui/Toast";
 import { hasLocale, LOCALES } from "@/i18n/config";
 import { DICTIONARIES } from "@/i18n/dictionaries";
+import { OG_LOCALE, SITE_URL } from "@/i18n/seo";
 import "../globals.css";
 
 const golos = Golos_Text({
   variable: "--font-golos",
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  // cyrillic-ext — буквы ң, ө, ү для кыргызского; latin-ext не нужен ни одному из трёх языков
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  // моноширинный нужен только в примерах кода ниже первого экрана — не грузить заранее
+  preload: false,
+  display: "swap",
 });
 
 export function generateStaticParams() {
@@ -30,7 +37,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: { default: meta.title, template: "%s · CodeQuest" },
     description: meta.description,
-    alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])) },
+    metadataBase: new URL(SITE_URL),
+    applicationName: "CodeQuest",
+    robots: { index: true, follow: true },
+    openGraph: { type: "website", siteName: "CodeQuest", title: meta.title, description: meta.description, locale: OG_LOCALE[lang], url: `/${lang}` },
+    twitter: { card: "summary", title: meta.title, description: meta.description },
   };
 }
 
@@ -53,7 +64,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-full flex flex-col">
         <TopProgressBar />
         <LocaleProvider locale={lang}>
-          <ToastProvider>{children}</ToastProvider>
+          <DictionaryProvider locale={lang}>
+            <ToastProvider>{children}</ToastProvider>
+          </DictionaryProvider>
         </LocaleProvider>
       </body>
     </html>

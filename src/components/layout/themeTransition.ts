@@ -1,6 +1,8 @@
 /**
  * Смена темы «растеканием»: новая тема расходится мягким жидким кругом от точки нажатия
- * (View Transitions API). Где API нет или движение выключено — тема меняется мгновенно.
+ * (View Transitions API). На телефонах и планшетах, где API нет или движение выключено,
+ * тема меняется мгновенно и без вспышки: на один кадр отключаются CSS-переходы цветов,
+ * чтобы элементы не перекрашивались вразнобой.
  */
 let last: { x: number; y: number } | null = null;
 if (typeof window !== "undefined") {
@@ -9,11 +11,23 @@ if (typeof window !== "undefined") {
 
 type DocWithVT = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
 
+/** Мгновенная смена: переходы выключены, пока браузер не отрисует новую тему. */
+function applyInstantly(apply: () => void) {
+  const html = document.documentElement;
+  html.classList.add("theme-switching");
+  apply();
+  // принудительный пересчёт стилей, затем два кадра — переходы возвращаются уже после отрисовки
+  void html.offsetHeight;
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("theme-switching")));
+}
+
 export function withThemeTransition(apply: () => void, origin?: { x: number; y: number }) {
   const doc = document as DocWithVT;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
-  if (!doc.startViewTransition || reduce) {
-    apply();
+  // мобильные браузеры снимают снимок страницы с задержкой и маской — отсюда вспышка; там тема меняется сразу
+  const touch = matchMedia("(pointer: coarse), (max-width: 1023px)").matches;
+  if (!doc.startViewTransition || reduce || touch) {
+    applyInstantly(apply);
     return;
   }
   const point = origin ?? last ?? { x: innerWidth / 2, y: 0 };

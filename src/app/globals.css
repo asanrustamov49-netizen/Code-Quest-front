@@ -627,16 +627,6 @@
   background: linear-gradient(90deg, var(--c-primary-soft) 0%, color-mix(in oklab, var(--c-primary-soft) 55%, transparent) 100%);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-primary) 14%, transparent), 0 1px 2px color-mix(in oklab, var(--c-primary) 12%, transparent);
 }
-.nav-pill-active::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 12px;
-  bottom: 12px;
-  width: 3px;
-  border-radius: 999px;
-  background-image: var(--g-brand);
-}
 /* Тёмная тема: активный пункт — светлый нейтральный слой и полоска цвета палитры, текст белый, иконка в цвете. */
 [data-theme="dark"] .nav-pill-active {
   background: color-mix(in oklab, var(--c-ink) 8%, transparent);
@@ -644,7 +634,6 @@
   color: var(--c-ink);
 }
 [data-theme="dark"] .nav-pill-active > svg { color: var(--c-primary); }
-[data-theme="dark"] .nav-pill-active::before { background-image: none; background-color: var(--c-primary); }
 :root[data-theme="dark"][data-sidebar="mini"] .sb-item.nav-pill-active { background: color-mix(in oklab, var(--c-ink) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-ink) 8%, transparent); }
 
 /* ===== Полоса загрузки при переходе между разделами ===== */
@@ -705,9 +694,9 @@
 :root:not([data-sidebar="mini"]) .sb-group-rule { display: none; }
 @media (prefers-reduced-motion: reduce) { .sb-group-body { transition: none; } }
 /* Содержимое страницы: свёрнутый сайдбар освобождает 188px — область становится шире на столько же. */
-.shell-content { --shell-max: 72rem; max-width: var(--shell-max); }
-.shell-content.shell-wide { --shell-max: 1400px; }
-:root[data-sidebar="mini"] .shell-content { max-width: max(calc(var(--shell-max) + 188px), 1600px); }
+.shell-content { --shell-max: 2400px; max-width: var(--shell-max); }
+.shell-content.shell-wide { --shell-max: 2400px; }
+:root[data-sidebar="mini"] .shell-content { max-width: calc(var(--shell-max) + 188px); }
 .sb-anim .shell-content { transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 /* Свёрнутый сайдбар: квадратные кнопки 44×44 по центру, без зазора под скрытую подпись */
 :root[data-sidebar="mini"] .sb-center { gap: 0; }
@@ -720,7 +709,6 @@
 :root[data-sidebar="mini"] .sb-foot > * { flex: none; }
 :root[data-sidebar="mini"] .sb-account { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; margin-inline: auto; border-radius: 12px; }
 :root[data-sidebar="mini"] .sb-item.nav-pill-active { background: var(--c-primary-soft); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c-primary) 22%, transparent); }
-:root[data-sidebar="mini"] .nav-pill-active::before { left: -16px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; }
 /* Подсказка свёрнутого меню: появляется сразу, мягко (opacity + сдвиг) */
 .sb-tip { opacity: 0; transform: translateY(-50%); visibility: hidden; }
 .sb-tip[data-show="true"] { opacity: 1; visibility: visible; transition: opacity 0.1s ease; }
@@ -898,3 +886,20 @@
 .heat-month { width: 0; overflow: visible; }
 /* подписи дней («пн», «ср») тоже не задают высоту строки — иначе квадратики раздуваются по ним */
 .heat-grid .heat-day { line-height: 0; }
+
+/* Мгновенная смена темы (телефон, планшет): на кадр отключить переходы, чтобы не было вспышки */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Первый экран лендинга: только CSS, контент виден в HTML сразу (LCP не ждёт скриптов) */
+@keyframes hero-in { from { opacity: 0.001; transform: translateY(12px); } }
+.hero-in { animation: hero-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
+:root[data-motion="reduce"] .hero-in { animation: none; }
+
+/* Секции ниже первого экрана рисуются, только когда до них доходит прокрутка */
+.lazy-section { content-visibility: auto; contain-intrinsic-size: auto 720px; }

@@ -45,7 +45,7 @@ export default function ArenaTaskPage({ taskId }: { taskId: number | null }) {
       courseId={ready?.courseId ?? null}
       onLogout={me ? logout : undefined}
     >
-      <div className="flex max-w-4xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <Link href="/arena" className="inline-flex w-fit items-center gap-1.5 rounded-control px-1 text-sm text-ink-2 hover:text-ink">
           <ArrowLeft className="size-4" aria-hidden />
           {ar.all}

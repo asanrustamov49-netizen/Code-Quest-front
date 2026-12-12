@@ -5,6 +5,10 @@ import { Features } from "./Features";
 import { FinalCta } from "./FinalCta";
 import { Hero } from "./Hero";
 import { LandingHeader } from "./LandingHeader";
+import { MentorSection } from "./MentorSection";
+import { Practice } from "./Practice";
+import { ProjectsSection } from "./ProjectsSection";
+import { QuizTry } from "./QuizTry";
 import { PathPreview } from "./PathPreview";
 
 /** Лендинг (F1): открывается без входа, кнопки ведут на /auth. */
@@ -14,16 +18,28 @@ export default function Landing() {
       <LandingHeader />
       <main id="main" className="flex-1">
         <Hero />
-        <Reveal>
+        <Reveal className="lazy-section">
           <Features />
         </Reveal>
-        <Reveal>
+        <Reveal className="lazy-section">
+          <Practice />
+        </Reveal>
+        <Reveal className="lazy-section">
+          <QuizTry />
+        </Reveal>
+        <Reveal className="lazy-section">
           <CatBand />
         </Reveal>
-        <Reveal>
+        <Reveal className="lazy-section">
+          <MentorSection />
+        </Reveal>
+        <Reveal className="lazy-section">
           <PathPreview />
         </Reveal>
-        <Reveal>
+        <Reveal className="lazy-section">
+          <ProjectsSection />
+        </Reveal>
+        <Reveal className="lazy-section">
           <FinalCta />
         </Reveal>
       </main>

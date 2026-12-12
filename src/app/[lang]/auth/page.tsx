@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { hasLocale } from "@/i18n/config";
 import { DICTIONARIES } from "@/i18n/dictionaries";
+import { publicPage } from "@/i18n/seo";
 import { Suspense } from "react";
 import Auth from "@/components/pages/Auth";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/auth">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: DICTIONARIES[hasLocale(lang) ? lang : "ru"].meta.pages.auth };
+  const locale = hasLocale(lang) ? lang : "ru";
+  return { title: DICTIONARIES[locale].meta.pages.auth, ...publicPage(locale, "/auth") };
 }
 
 /** `?mode=register` и `?next=` известны только при запросе — читаются внутри Suspense (cacheComponents). */

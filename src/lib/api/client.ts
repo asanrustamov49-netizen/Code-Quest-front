@@ -1,6 +1,8 @@
 import type { ApiErrorBody, ApiErrorDetail, ApiSuccess } from "@/types/api";
 import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/i18n/config";
-import common from "@/i18n/dictionaries/common";
+import enErrors from "@/i18n/dictionaries/en/errors";
+import kyErrors from "@/i18n/dictionaries/ky/errors";
+import ruErrors from "@/i18n/dictionaries/ru/errors";
 import { clearToken, getToken, UNAUTHORIZED_EVENT } from "./token";
 
 /**
@@ -44,7 +46,8 @@ export function currentLocale(): Locale {
   return hasLocale(lang) ? lang : DEFAULT_LOCALE;
 }
 
-const messages = () => common[currentLocale()].errors;
+const ERRORS = { ru: ruErrors, ky: kyErrors, en: enErrors };
+const messages = () => ERRORS[currentLocale()];
 
 /** Ошибка на случай, когда пойманное исключение — не ApiError. */
 export function unknownError(): ApiError {
