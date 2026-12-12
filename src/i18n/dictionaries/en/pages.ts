@@ -51,7 +51,7 @@ const en = {
   arena: {
     intro: "Self-check tasks outside the course: just you, code and tests.",
     rulesTitle: "Arena rules",
-    rules: ["No mentor hints", "Open and hidden tests", "First correct solution — ×1.5 XP", "Walkthrough after solving or three attempts"],
+    rules: ["No hints — you solve it yourself", "Your code is checked automatically", "First correct solution — one and a half times more XP", "See the model solution after solving or three attempts"],
     summaryTitle: "Your score",
     allSolved: "All tasks solved — you're the arena champion!",
     nextTitle: "Next task",
@@ -293,6 +293,12 @@ const en = {
       profile: "profile avatar photo cover name",
       admin: "admin courses users",
     },
+  },
+  notFoundPage: {
+    title: "This page does not exist",
+    text: "The address may have a typo, or the page has moved. The cat checked every corner — nothing here.",
+    home: "Go home",
+    course: "My course",
   },
 } satisfies typeof ru;
 

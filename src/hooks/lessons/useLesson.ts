@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, unknownError } from "@/lib/api/client";
+import { setChosenCourseId } from "@/lib/api/courseChoice";
 import { getCourse, getProgress } from "@/lib/api/courses";
 import { getStats } from "@/lib/api/gamification";
 import { getLesson } from "@/lib/api/lessons";
@@ -39,7 +40,11 @@ export function useLesson(lessonId: number, enabled: boolean) {
     if (!enabled) return;
     const controller = new AbortController();
     loadLesson(lessonId, controller.signal)
-      .then((data) => setState({ status: "ready", data }))
+      .then((data) => {
+        // открытый урок делает его курс текущим: меню и главная ведут туда же
+        setChosenCourseId(data.lesson.courseId);
+        setState({ status: "ready", data });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setState({

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getArena } from "@/lib/api/arena";
 import { ApiError, unknownError } from "@/lib/api/client";
 import { getCourses } from "@/lib/api/courses";
+import { pickCourse } from "@/lib/api/courseChoice";
 import type { ArenaTask } from "@/types/arena";
 
 export type ArenaData = { tasks: ArenaTask[]; courseId: number | null };
@@ -12,7 +13,7 @@ export type ArenaState = { status: "loading" } | { status: "ready"; data: ArenaD
 
 async function loadArena(signal: AbortSignal): Promise<ArenaData> {
   const [tasks, courses] = await Promise.all([getArena(signal), getCourses(signal)]);
-  return { tasks, courseId: courses[0]?.id ?? null };
+  return { tasks, courseId: pickCourse(courses)?.id ?? null };
 }
 
 /**

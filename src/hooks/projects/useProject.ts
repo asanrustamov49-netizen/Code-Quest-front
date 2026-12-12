@@ -6,6 +6,7 @@ import { getCourses } from "@/lib/api/courses";
 import { getStats } from "@/lib/api/gamification";
 import { getProject, updateChecklist } from "@/lib/api/projects";
 import type { GameStats } from "@/types/gamification";
+import { pickCourse } from "@/lib/api/courseChoice";
 import type { ProjectDetail } from "@/types/project";
 
 export type ProjectData = { project: ProjectDetail; stats: GameStats; courseId: number | null };
@@ -19,7 +20,7 @@ const toApiError = (error: unknown) => (error instanceof ApiError ? error : unkn
 
 async function loadProject(projectId: number, signal?: AbortSignal): Promise<ProjectData> {
   const [project, stats, courses] = await Promise.all([getProject(projectId, signal), getStats(signal), getCourses(signal)]);
-  return { project, stats, courseId: courses[0]?.id ?? null };
+  return { project, stats, courseId: pickCourse(courses)?.id ?? null };
 }
 
 /**

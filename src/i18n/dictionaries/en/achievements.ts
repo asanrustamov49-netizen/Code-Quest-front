@@ -10,7 +10,7 @@ const en = {
   lvl: (n: number) => `lv ${n}`,
   loadError: "Couldn't load achievements",
   loading: "Loading achievements",
-  xpRules: "You earn XP for the first correct answer to a task, for lessons and for projects. Solving without mentor hints gives ×1.5.",
+  xpRules: "XP are experience points. You get them for a solved task, a finished lesson and a submitted project. Solve without a hint and get one and a half times more XP.",
   stats: "Stats",
   xp: "Experience",
   allTime: "all time",

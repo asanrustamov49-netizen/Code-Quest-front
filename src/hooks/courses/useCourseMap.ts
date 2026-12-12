@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, unknownError } from "@/lib/api/client";
+import { setChosenCourseId } from "@/lib/api/courseChoice";
 import { getCourse, getProgress } from "@/lib/api/courses";
 import { getProjects } from "@/lib/api/projects";
 import type { CourseDetail, Progress } from "@/types/course";
@@ -23,7 +24,10 @@ export function useCourseMap(courseId: number, enabled: boolean) {
     if (!enabled) return;
     const controller = new AbortController();
     Promise.all([getCourse(courseId, controller.signal), getProgress(courseId, controller.signal), getProjects(controller.signal)])
-      .then(([course, progress, projects]) => setState({ status: "ready", data: { course, progress, projects } }))
+      .then(([course, progress, projects]) => {
+        setChosenCourseId(course.id);
+        setState({ status: "ready", data: { course, progress, projects } });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setState({

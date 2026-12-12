@@ -23,6 +23,8 @@ export type Lesson = {
   id: number;
   courseId: number;
   moduleId: number;
+  /** Язык курса: от него зависят редактор, просмотр страницы и проверка. */
+  language: "javascript" | "html";
   slug: string;
   title: string;
   position: number;

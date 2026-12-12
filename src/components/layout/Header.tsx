@@ -14,8 +14,6 @@ import { StatChip } from "@/components/ui/StatChip";
 import { BoltIcon, FlameIcon } from "@/components/ui/LiveIcons";
 import { useI18n } from "@/hooks/i18n/useI18n";
 import { useSidebarMini } from "@/hooks/ui/useSidebarMini";
-import { usePageTrail } from "@/hooks/ui/usePageTrail";
-import { stripLocale } from "@/i18n/config";
 import { Garland } from "./Garland";
 import { SnowMenu } from "./SnowMenu";
 import { formatNumber } from "@/utils/format";
@@ -56,9 +54,8 @@ export function Header({
   const { mini, toggle } = useSidebarMini();
   const pathname = usePathname();
   const home = isActive(pathname, "/dashboard");
-  // путь — по истории вкладки: две предыдущие страницы; при первом заходе — «Главная»
-  const trail = usePageTrail(stripLocale(pathname), title);
-  const crumbs = trail.length > 0 ? trail : home ? [] : [{ href: "/dashboard", title: t.nav.dashboard }];
+  // путь всегда один и понятный: «Главная › Раздел» (на главной — только её название)
+  const crumbs = home ? [] : [{ href: "/dashboard", title: t.nav.dashboard }];
   const ToggleIcon = mini ? PanelLeftOpen : PanelLeftClose;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 px-4 sm:px-6 lg:px-10">

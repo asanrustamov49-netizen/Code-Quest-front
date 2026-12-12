@@ -20,7 +20,7 @@ const en = {
     mentor: "Cat mentor",
     hint: "What should the function return when the name is empty? Add a check at the very start.",
   },
-  heroFacts: ["4 modules", "12 lessons", "36 auto-checked tasks"],
+  heroFacts: ["2 courses: JavaScript, HTML and CSS", "18 lessons", "54 auto-checked tasks"],
   quiz: {
     title: "Try it yourself",
     kind: "What will it print?",

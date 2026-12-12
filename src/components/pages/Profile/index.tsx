@@ -96,7 +96,7 @@ export default function Profile() {
         }
       >
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-2xl font-semibold text-ink sm:text-[2rem] sm:leading-tight">{user.name}</h2>
+          <h2 title={user.name} className="truncate text-2xl font-semibold text-ink sm:text-[2rem] sm:leading-tight">{user.name}</h2>
           <p className="mt-1 text-ink-2">
             {pf.level} <span className="font-semibold text-ink">{stats.level}</span>
             <span className="mx-2 text-ink-3" aria-hidden>

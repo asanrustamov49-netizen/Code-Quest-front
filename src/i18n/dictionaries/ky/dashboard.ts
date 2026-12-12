@@ -3,6 +3,7 @@ import type ru from "../ru/dashboard";
 const ky = {
   loadError: "Башкы бетти жүктөй алган жокпуз",
   loading: "Башкы бет жүктөлүүдө",
+  courseSwitch: "Курс",
   asideLabel: "Жетишкендиктер жана профиль",
   activity: {
     title: "Активдүүлүк",
@@ -24,13 +25,13 @@ const ky = {
   hello: (name: string) => `Салам, ${name}`,
   goalDone: (xp: number) => `Күндүк максат аткарылды: бүгүн +${xp} XP. Азаматсыз!`,
   goalProgress: (xp: number, left: number) => `Бүгүн +${xp} XP топтолду. Күндүк максатка ${left} XP калды.`,
-  goalStart: (goal: number) => `Күндүк максат — ${goal} XP. Төмөнкү сабактан баштаңыз.`,
+  goalStart: (goal: number) => `Төмөнкү биринчи сабактан баштаңыз — 5–10 мүнөт алат. Сабактар жана тапшырмалар үчүн XP — тажрыйба упайлары берилет, күндүк максат — ${goal} XP.`,
   continue: {
     noCourses: "Курстар азырынча жарыяланган жок",
     noCoursesText: "Биринчи курс чыкканда, бул жерде баштоо керек болгон сабак көрүнөт.",
     courseDone: (title: string) => `«${title}» курсу аяктады`,
     courseDoneText: (n: number) => `Бардык ${n} сабак бүттү. Билимиңизди мини-долбоорлордо жана Code Arenaда бекемдеңиз.`,
-    eyebrow: { fresh: "Курсту баштаңыз", started: "Сабакты улантуу", next: "Кийинки сабак" },
+    eyebrow: { fresh: "Эмнеден баштоо керек", started: "Сабакты улантуу", next: "Кийинки сабак" },
     module: (n: number, title: string) => `${n}-модуль · ${title}`,
     lesson: "Сабак",
     xpPerLesson: (xp: number) => `сабак үчүн +${xp} XP`,
@@ -80,7 +81,7 @@ const ky = {
     projects: "Мини-долбоорлор",
     noProjects: "Азырынча долбоор жок",
     projectsNote: (open: number, total: number, done: number) => `${total} ичинен ${open} ачык, ${done} тапшырылды`,
-    arenaNote: "Кеңешсиз тапшырмалар",
+    arenaNote: "Код боюнча машыгуу тапшырмалары",
   },
   stats: {
     level: "Деңгээл жана тажрыйба",
@@ -90,7 +91,7 @@ const ky = {
     streak: "Катар күндөр",
     days: () => "күн катары менен",
     best: (n: number) => `рекорд: ${n} күн`,
-    streakNone: "Тапшырма чечиңиз же сабак бүтүрүңүз — жаңы катар башталат.",
+    streakNone: "Күн сайын окуңуз: күнүнө бир сабак же тапшырма — эсептегич өсөт.",
     streakToday: "Бүгүн эсептелди. Эртең кайра келиңиз.",
     streakPending: "Бүгүн али эсептеле элек — катар үзүлбөшү үчүн тапшырма чечиңиз.",
   },

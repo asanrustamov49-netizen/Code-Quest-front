@@ -191,6 +191,7 @@ export default function LessonPage({ lessonId }: { lessonId: number | null }) {
               {lesson.exercises.map((exercise, i) => (
                 <li key={exercise.id}>
                   <ExerciseCard
+                    language={lesson.language ?? "javascript"}
                     exercise={exercise}
                     number={i + 1}
                     userId={session.me.user.id}

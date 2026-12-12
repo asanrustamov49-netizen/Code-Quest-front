@@ -22,5 +22,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Всё, кроме служебных файлов Next.js и файлов с расширением (иконки, картинки).
-  matcher: ["/((?!_next|.*\..*).*)"],
+  matcher: ["/((?!_next|.*\\..*).*)"],
 };

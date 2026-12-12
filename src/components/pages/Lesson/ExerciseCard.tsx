@@ -30,9 +30,10 @@ type Props = {
   userId: string;
   mentor: MentorControls;
   onResult: (result: SubmitResult) => void;
+  language?: "javascript" | "html";
 };
 
-export function ExerciseCard({ exercise, number, userId, mentor, onResult }: Props) {
+export function ExerciseCard({ exercise, number, userId, mentor, onResult, language = "javascript" }: Props) {
   const { t } = useI18n();
   const code = isCodeExercise(exercise);
   return (
@@ -68,7 +69,7 @@ export function ExerciseCard({ exercise, number, userId, mentor, onResult }: Pro
           <Inline text={exercise.prompt} />
         </h3>
         {code ? (
-          <CodeExercise exercise={exercise} userId={userId} mentor={mentor} onResult={onResult} />
+          <CodeExercise exercise={exercise} userId={userId} mentor={mentor} onResult={onResult} language={language} />
         ) : (
           <AnswerForm exercise={exercise} mentor={mentor} onResult={onResult} />
         )}

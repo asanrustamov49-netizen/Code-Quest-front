@@ -8,6 +8,7 @@ import { getProjects } from "@/lib/api/projects";
 import type { ArenaTask } from "@/types/arena";
 import type { CourseDetail } from "@/types/course";
 import type { Achievement } from "@/types/gamification";
+import { pickCourse } from "@/lib/api/courseChoice";
 import type { Project } from "@/types/project";
 
 export type SearchData = { course: CourseDetail | null; projects: Project[]; arena: ArenaTask[]; achievements: Achievement[] };
@@ -25,7 +26,7 @@ async function load(): Promise<SearchData> {
     getArena().catch(() => []),
     getAchievements().catch(() => []),
   ]);
-  const course = courses[0] ? await getCourse(courses[0].id) : null;
+  const course = pickCourse(courses) ? await getCourse(pickCourse(courses)!.id) : null;
   return { course, projects, arena, achievements };
 }
 

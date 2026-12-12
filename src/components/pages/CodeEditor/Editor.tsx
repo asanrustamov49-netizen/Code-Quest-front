@@ -1,18 +1,21 @@
 "use client";
 
-import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
+import { acceptCompletion, autocompletion, closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
-import { javascript } from "@codemirror/lang-javascript";
+import { html, htmlLanguage } from "@codemirror/lang-html";
+import { javascript, javascriptLanguage } from "@codemirror/lang-javascript";
 import { bracketMatching, HighlightStyle, indentOnInput, syntaxHighlighting } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
+import { EditorState, Prec } from "@codemirror/state";
 import { drawSelection, EditorView, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useRef } from "react";
 import { useI18n } from "@/hooks/i18n/useI18n";
+import { emmetCompletions, expandEmmet, jsMemberCompletions } from "./completions";
 
 /**
- * Редактор JavaScript на CodeMirror 6 — только то, что нужно новичку: номера строк, подсветка,
- * автоотступ, парные скобки, история. Без автодополнения и поиска. Цвета — токены темы.
+ * Редактор на CodeMirror 6 (JavaScript или HTML со стилями) с привычками VS Code: подсказки по мере
+ * ввода (Tab / Enter — принять, Esc — закрыть, Ctrl+Space — открыть), автозакрытие тегов, Emmet в HTML
+ * (`ul>li*3` + Tab), Ctrl+/ — комментарий, Alt+↑/↓ — перенос строки. Цвета — токены темы.
  */
 
 const theme = EditorView.theme({
@@ -32,6 +35,17 @@ const theme = EditorView.theme({
   },
   ".cm-matchingBracket": { backgroundColor: "var(--c-primary-soft)", outline: "1px solid var(--c-primary)" },
   ".cm-placeholder": { color: "var(--c-ink-3)" },
+  // список подсказок — как виджет подсказок VS Code: плотный, моноширинный, выбранная строка — акцентом
+  ".cm-tooltip": { border: "1px solid var(--c-line-strong)", backgroundColor: "var(--c-surface)", borderRadius: "8px", overflow: "hidden" },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul": { fontFamily: "var(--font-mono)", fontSize: "13px", maxHeight: "14em", minWidth: "220px", padding: "4px" },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul > li": { padding: "3px 8px", borderRadius: "5px", color: "var(--c-ink)", lineHeight: "1.5" },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected]": { backgroundColor: "var(--c-primary)", color: "var(--c-on-primary)" },
+  ".cm-completionDetail": { marginLeft: "12px", fontStyle: "normal", color: "var(--c-ink-3)", fontSize: "12px" },
+  "li[aria-selected] .cm-completionDetail": { color: "inherit", opacity: "0.8" },
+  ".cm-completionMatchedText": { textDecoration: "none", fontWeight: "600", color: "var(--c-primary)" },
+  "li[aria-selected] .cm-completionMatchedText": { color: "inherit" },
+  ".cm-completionIcon": { width: "1.2em", opacity: "0.75", paddingRight: "6px" },
+  ".cm-completionInfo": { padding: "6px 10px", fontSize: "12px", color: "var(--c-ink-2)" },
 });
 
 const highlight = HighlightStyle.define([
@@ -41,6 +55,13 @@ const highlight = HighlightStyle.define([
   { tag: [tags.lineComment, tags.blockComment], color: "var(--c-ink-2)", fontStyle: "italic" },
   { tag: [tags.function(tags.variableName), tags.function(tags.propertyName)], color: "var(--c-primary)" },
   { tag: tags.propertyName, color: "var(--c-sky)" },
+  // HTML и CSS
+  { tag: tags.tagName, color: "var(--c-primary)" },
+  { tag: tags.attributeName, color: "var(--c-sky)" },
+  { tag: tags.attributeValue, color: "color-mix(in srgb, var(--c-success) 75%, var(--c-ink))" },
+  { tag: [tags.angleBracket, tags.punctuation], color: "var(--c-ink-3)" },
+  { tag: [tags.className, tags.labelName], color: "color-mix(in srgb, var(--c-warning) 70%, var(--c-ink))" },
+  { tag: tags.unit, color: "color-mix(in srgb, var(--c-warning) 70%, var(--c-ink))" },
   { tag: tags.invalid, color: "var(--c-danger)" },
 ]);
 
@@ -52,10 +73,13 @@ type Props = {
   onSubmit: () => void;
   label: string;
   describedBy?: string;
+  /** `html` — страница со стилями в `<style>` (курс HTML и CSS). */
+  language?: "javascript" | "html";
+  placeholderText?: string;
 };
 
-export default function Editor({ initialValue, onChange, onSubmit, label, describedBy }: Props) {
-  const placeholderText = useI18n().t.lesson.code.placeholder;
+export default function Editor({ initialValue, onChange, onSubmit, label, describedBy, language = "javascript", placeholderText }: Props) {
+  const defaultPlaceholder = useI18n().t.lesson.code.placeholder;
   const host = useRef<HTMLDivElement>(null);
   const handlers = useRef({ onChange, onSubmit });
 
@@ -78,10 +102,13 @@ export default function Editor({ initialValue, onChange, onSubmit, label, descri
           indentOnInput(),
           bracketMatching(),
           closeBrackets(),
-          javascript(),
+          language === "html" ? [html({ matchClosingTags: false }), htmlLanguage.data.of({ autocomplete: emmetCompletions })] : [javascript(), javascriptLanguage.data.of({ autocomplete: jsMemberCompletions })],
+          autocompletion({ icons: true, maxRenderedOptions: 30 }),
+          // Tab — как в VS Code: принять подсказку, иначе раскрыть Emmet, иначе отступ
+          Prec.high(keymap.of([{ key: "Tab", run: (view) => acceptCompletion(view) || (language === "html" && expandEmmet(view)) }])),
           syntaxHighlighting(highlight),
           theme,
-          placeholder(placeholderText),
+          placeholder(placeholderText ?? defaultPlaceholder),
           EditorState.tabSize.of(2),
           keymap.of([
             { key: "Mod-Enter", preventDefault: true, run: () => (handlers.current.onSubmit(), true) },

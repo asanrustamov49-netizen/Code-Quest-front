@@ -5,6 +5,7 @@ import { ApiError, unknownError } from "@/lib/api/client";
 import { getCourses } from "@/lib/api/courses";
 import { getAchievements, getStats } from "@/lib/api/gamification";
 import type { CourseSummary } from "@/types/course";
+import { pickCourse } from "@/lib/api/courseChoice";
 import type { Achievement, GameStats } from "@/types/gamification";
 
 export type AchievementsData = {
@@ -21,7 +22,7 @@ export type AchievementsState =
 
 async function loadAchievements(signal: AbortSignal): Promise<AchievementsData> {
   const [stats, achievements, courses] = await Promise.all([getStats(signal), getAchievements(signal), getCourses(signal)]);
-  return { stats, achievements, course: courses[0] ?? null };
+  return { stats, achievements, course: pickCourse(courses) ?? null };
 }
 
 /** Страница достижений: GET /stats, /achievements и /courses. `enabled` — когда токен есть. */

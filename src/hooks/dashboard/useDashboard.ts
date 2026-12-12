@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, unknownError } from "@/lib/api/client";
+import { getChosenCourseId, pickCourse, setChosenCourseId } from "@/lib/api/courseChoice";
 import { getCourse, getCourses, getProgress } from "@/lib/api/courses";
 import { getAchievements, getStats } from "@/lib/api/gamification";
 import { getProjects } from "@/lib/api/projects";
-import type { CourseDetail, Progress } from "@/types/course";
+import type { CourseDetail, CourseSummary, Progress } from "@/types/course";
 import type { Achievement, GameStats } from "@/types/gamification";
 import type { Project } from "@/types/project";
 
@@ -13,7 +14,9 @@ export type DashboardData = {
   stats: GameStats;
   achievements: Achievement[];
   projects: Project[];
-  /** Первый опубликованный курс (в MVP он один) или null, если курсов нет. */
+  /** Все опубликованные курсы — для переключателя на главной. */
+  courses: CourseSummary[];
+  /** Выбранный курс (или первый) или null, если курсов нет. */
   course: CourseDetail | null;
   progress: Progress | null;
 };
@@ -30,10 +33,10 @@ async function loadDashboard(signal: AbortSignal): Promise<DashboardData> {
     getProjects(signal),
     getCourses(signal),
   ]);
-  const first = courses[0];
-  if (!first) return { stats, achievements, projects, course: null, progress: null };
-  const [course, progress] = await Promise.all([getCourse(first.id, signal), getProgress(first.id, signal)]);
-  return { stats, achievements, projects, course, progress };
+  const chosen = pickCourse(courses);
+  if (!chosen) return { stats, achievements, projects, courses, course: null, progress: null };
+  const [course, progress] = await Promise.all([getCourse(chosen.id, signal), getProgress(chosen.id, signal)]);
+  return { stats, achievements, projects, courses, course, progress };
 }
 
 /** Данные главной: статистика, курс с прогрессом, достижения, проекты. `enabled` — когда токен есть. */
@@ -61,5 +64,12 @@ export function useDashboard(enabled: boolean) {
     setAttempt((n) => n + 1);
   }, []);
 
-  return { ...state, retry } as DashboardState & { retry: () => void };
+  /** Сменить курс: выбор запоминается, данные перезагружаются без экрана загрузки. */
+  const chooseCourse = useCallback((id: number) => {
+    if (id === getChosenCourseId()) return;
+    setChosenCourseId(id);
+    setAttempt((n) => n + 1);
+  }, []);
+
+  return { ...state, retry, chooseCourse } as DashboardState & { retry: () => void; chooseCourse: (id: number) => void };
 }

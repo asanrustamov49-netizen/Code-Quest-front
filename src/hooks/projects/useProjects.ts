@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError, unknownError } from "@/lib/api/client";
 import { getCourses } from "@/lib/api/courses";
 import { getProjects } from "@/lib/api/projects";
+import { pickCourse } from "@/lib/api/courseChoice";
 import type { Project } from "@/types/project";
 
 export type ProjectsData = { projects: Project[]; courseId: number | null };
@@ -15,7 +16,7 @@ export type ProjectsState =
 
 async function loadProjects(signal: AbortSignal): Promise<ProjectsData> {
   const [projects, courses] = await Promise.all([getProjects(signal), getCourses(signal)]);
-  return { projects, courseId: courses[0]?.id ?? null };
+  return { projects, courseId: pickCourse(courses)?.id ?? null };
 }
 
 /** Список мини-проектов: GET /projects и /courses (ссылка «Карта курса» в меню). */

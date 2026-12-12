@@ -29,7 +29,7 @@ export function Greeting({ name, todayXp, dailyGoalXp, timeZone }: Props) {
       <div className="relative flex items-center gap-4 p-5 sm:p-7">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
       <p className="text-sm text-ink-3">{today}</p>
-      <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-ink sm:text-[2.25rem]">{d.hello(name)}</h2>
+      <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[2.25rem]">{d.hello(name)}</h2>
       <p className="text-ink-2">{subline}</p>
       </div>
       <CatMascot mood={left === 0 ? "cheer" : "idle"} size={88} className="shrink-0 sm:size-[112px]!" />

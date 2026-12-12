@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { ActivityCalendar } from "@/components/ui/ActivityCalendar";
+import { Segmented } from "@/components/ui/Segmented";
 import { Card } from "@/components/ui/Card";
 import { useHasToken } from "@/hooks/auth/useHasToken";
 import { useLogout } from "@/hooks/auth/useLogout";
@@ -66,7 +67,7 @@ export default function Dashboard() {
   }
 
   const me = updatedMe ?? session.me;
-  const { stats, achievements, projects, course, progress } = dashboard.data;
+  const { stats, achievements, projects, courses, course, progress } = dashboard.data;
   const goal = me.profile.dailyGoalXp;
   const lessonsLeft = course ? course.lessonsCount - course.completedLessons : null;
 
@@ -80,8 +81,20 @@ export default function Dashboard() {
       <div className="flex flex-col gap-6 lg:gap-7">
         <Greeting name={me.user.name} todayXp={stats.todayXp} dailyGoalXp={goal} timeZone={me.profile.timezone} />
 
-        {/* На телефоне главное действие — сразу после приветствия, показатели ниже. */}
-        <div className="grid gap-4 max-md:order-2 md:grid-cols-3">
+        {/* Главное действие — сразу после приветствия: новичок видит, с чего начать. */}
+        {courses.length > 1 && course && (
+          <div className="max-w-md">
+            <Segmented
+              label={t.dashboard.courseSwitch}
+              value={String(course.id)}
+              options={courses.map((c) => ({ value: String(c.id), label: c.title }))}
+              onChange={(id) => dashboard.chooseCourse(Number(id))}
+            />
+          </div>
+        )}
+        <ContinueCard course={course} progress={progress} />
+
+        <div className="grid gap-4 md:grid-cols-3">
           <LevelCard stats={stats} />
           <StreakCard stats={stats} lastActiveDate={me.stats.lastActiveDate} timeZone={me.profile.timezone} />
           <DailyGoalCard
@@ -94,15 +107,10 @@ export default function Dashboard() {
           />
         </div>
 
-        <div className="max-md:order-1">
-          <ContinueCard course={course} progress={progress} />
-        </div>
+        {/* пустой календарь новичку ничего не говорит — появится после первого решённого задания */}
+        {!(activity.status === "ready" && activity.data.days.length === 0) && <ActivityCalendar state={activity} goal={goal} />}
 
-        <div className="max-md:order-3">
-          <ActivityCalendar state={activity} goal={goal} />
-        </div>
-
-        <div className="grid items-start gap-6 max-md:order-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="flex min-w-0 flex-col gap-6">
             {course && <CourseProgressCard course={course} />}
             <MentorCard />
